@@ -11,6 +11,7 @@ function row(title, actions) {
   }));
   return li;
 }
+let finished = 0;
 function showJobs(jobs) {
   $('jobs').replaceChildren(...jobs.map((job) => {
     const cancel = ['取消', () => copytube.call('cancel', job.key)];
@@ -26,7 +27,10 @@ function showJobs(jobs) {
     }
     return item;
   }));
-  if (jobs.some((job) => job.state === 'done')) refresh();
+  // Only when another download has finished: rebuilding the list on every progress line swallows clicks.
+  const done = jobs.filter((job) => job.state === 'done').length;
+  if (done > finished) refresh();
+  finished = done;
 }
 async function refresh() {
   const { files, favorites } = await copytube.call('library');

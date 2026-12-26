@@ -28,7 +28,7 @@ fi
 if (( left < 345600 )); then
   mkdir -p build/old-profiles
   for p in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.mobileprovision(N); do
-    security cms -D -i "$p" 2>/dev/null | grep -q "$TEAM.local.mytube.MyTube<" && mv "$p" build/old-profiles/
+    security cms -D -i "$p" 2>/dev/null | grep -q "$TEAM\..*\.MyTube<" && mv "$p" build/old-profiles/
   done
 fi
 

@@ -77,7 +77,8 @@ stage.onpointerup = () => { stage.onpointermove = null; };
 
 document.onkeydown = (e) => {
   if (e.key === ' ') { e.preventDefault(); toggle(); }
-  if (e.key === 'ArrowRight') skip(10);
-  if (e.key === 'ArrowLeft') skip(-10);
+  // preventDefault: a focused seek bar or speed list would also move, undoing the skip.
+  if (e.key === 'ArrowRight') { e.preventDefault(); skip(10); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); skip(-10); }
   if (e.key === 'Escape' && !document.fullscreenElement) copytube.call('back');
 };

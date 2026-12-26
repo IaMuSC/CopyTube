@@ -19,7 +19,7 @@ targets:
       path: Info.plist
       properties:
         CFBundleDisplayName: CopyTube
-        CFBundleShortVersionString: "1.1.0"
+        CFBundleShortVersionString: "1.2.0"
         CFBundleDevelopmentRegion: zh-Hant
         CFBundleLocalizations: [zh-Hant, en, ja, ko]
         UILaunchScreen: {}

@@ -55,7 +55,7 @@ struct FavoritesView: View {
             .overlay {
                 if favorites.items.isEmpty {
                     ContentUnavailableView("還沒有收藏", systemImage: "heart",
-                                           description: Text("打開影片後，從右側選單點「加入最愛」"))
+                                           description: Text("打開影片後，點工具列的愛心"))
                 }
             }
             .navigationTitle("最愛")

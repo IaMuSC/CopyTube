@@ -69,6 +69,7 @@ public class MainActivity extends Activity {
         addButton(bar, "Music", () -> web.loadUrl("https://music.youtube.com"));
         addButton(bar, "分類", this::chooseCategory);
         addButton(bar, "返回", () -> web.goBack());
+        addButton(bar, "支持", this::chooseSupport);
 
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -93,9 +94,12 @@ public class MainActivity extends Activity {
             String installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             if (!isNewer(tag.replaceFirst("^v", ""), installed)) return;
             Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(release.getString("html_url")));
-            runOnUiThread(() -> new AlertDialog.Builder(this).setMessage("有新版本 " + tag)
-                    .setPositiveButton("查看", (dialog, i) -> startActivity(view))
-                    .setNegativeButton("稍後", null).show());
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;   // closed while checking
+                new AlertDialog.Builder(this).setMessage("有新版本 " + tag)
+                        .setPositiveButton("查看", (dialog, i) -> startActivity(view))
+                        .setNegativeButton("稍後", null).show();
+            });
         } catch (Exception ignored) {
             // Offline or no release yet: ask again next time.
         }
@@ -115,6 +119,13 @@ public class MainActivity extends Activity {
         button.setText(title);
         button.setOnClickListener(v -> action.run());
         bar.addView(button, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+    }
+
+    private void chooseSupport() {
+        String[] names = {"支持購買 YouTube Premium", "公益捐款：創世基金會"};
+        String[] links = {"https://www.youtube.com/premium", "https://www.genesis.org.tw/"};
+        new AlertDialog.Builder(this).setTitle("分享學習用").setItems(names, (dialog, i) ->
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(links[i])))).show();
     }
 
     private void chooseCategory() {

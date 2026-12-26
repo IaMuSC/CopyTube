@@ -28,7 +28,10 @@ struct DownloadSheet: View {
         NavigationStack {
             Form {
                 if started {
-                    if library.jobs.isEmpty { Label("下載完成，請到「下載」查看", systemImage: "checkmark.circle") }
+                    // Cancelling also empties the list, so look for the file itself.
+                    if library.jobs.isEmpty && library.files.contains(where: { $0.lastPathComponent.contains("[\(videoID)]") }) {
+                        Label("下載完成，請到「下載」查看", systemImage: "checkmark.circle")
+                    }
                     JobRows()
                 } else if let info {
                     Section { Text(info.title) }

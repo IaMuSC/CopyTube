@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import Combine
 
 /// Whether tapping a YouTube video opens the app's player (usually 360p) or stays on the page's player.
 enum PlayerChoice {
@@ -63,10 +64,12 @@ final class WebSound: NSObject, WKScriptMessageHandler {
         }, true);
         """
 
-    var onFullscreen: () -> Void = {}
+    /// The page's full-screen button was tapped. A publisher, not a stored closure:
+    /// a closure holding the screen would keep its web view alive for ever.
+    let fullscreen = PassthroughSubject<Void, Never>()
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        if message.name == "fullscreen" { return onFullscreen() }
+        if message.name == "fullscreen" { return fullscreen.send() }
         Task { @MainActor in NowPlaying.shared.model?.pause() }
     }
 }

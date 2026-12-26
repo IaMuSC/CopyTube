@@ -298,6 +298,8 @@ final class PlayerModel: ObservableObject {
                 MainActor.assumeIsolated { self?.tick(now.seconds) }
             }
         }
+        // At the end there is nothing left to play: start over.
+        if length > 0, time >= length - 0.5 { seek(0) }
         player.defaultRate = speed
         player.play()
         playing = true
@@ -313,9 +315,12 @@ final class PlayerModel: ObservableObject {
 
     func pause() { player.pause(); playing = false }
     func togglePlay() { playing ? pause() : play() }
+    /// This player is being thrown away.
     func stop() {
         pause()
         if let observer { player.removeTimeObserver(observer); self.observer = nil }
+        pictureStarted = {}           // holds the player screen, which holds this model
+        surface.removeFromSuperview() // it may be parked in the window for Picture in Picture
     }
 
     func seek(_ seconds: Double) {

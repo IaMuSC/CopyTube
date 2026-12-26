@@ -6,6 +6,6 @@ if (location.protocol === 'file:') {
     onJobs: (listener) => ipcRenderer.on('jobs', (_, jobs) => listener(jobs)),
   });
 } else if (/(^|\.)youtube\.com$/.test(location.hostname)) {
-  const fs = require('fs');
-  webFrame.executeJavaScript(fs.readFileSync(__dirname + '/inject.js', 'utf8'));
+  // Asked synchronously: the script has to run before the page's own.
+  webFrame.executeJavaScript(ipcRenderer.sendSync('page-script'));
 }

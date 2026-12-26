@@ -79,13 +79,15 @@ struct BrowserView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { VStack(spacing: 0) { MiniPlayerBar(); toolbar } }
             // Only one thing should make sound: opening YouTube stops the music.
             .onAppear {
-                browser.sound.onFullscreen = { if let id = videoID(web.url) { openPlayer(id) } }
                 if closable { Browser.music.web.pauseAllMediaPlayback() }
                 if let series { listName = series }
             }
             // Opening a video on the page goes straight to the app's player.
             .onReceive(web.publisher(for: \.url)) { pageChanged($0) }
+            .onReceive(browser.sound.fullscreen) { if let id = videoID(web.url) { openPlayer(id) } }
             .onReceive(NowPlaying.shared.$resume) { carryOn($0) }
+            // The player was closed: the page may play its video again.
+            .onReceive(NowPlaying.shared.$media.dropFirst()) { if $0 == nil { web.setAllMediaPlaybackSuspended(false) } }
             .fullScreenCover(isPresented: $showingPlayer) { NowPlayingScreen() }
             .sheet(item: Binding(get: { listName.map(VideoID.init) }, set: { listName = $0?.id })) { list in
                 EpisodeList(name: list.id, open: { web.load(URLRequest(url: $0)) }, search: { await collect(list.id) })
@@ -224,7 +226,14 @@ struct BrowserView: View {
             lastVideo = nil
             return
         }
-        if id != lastVideo && PlayerChoice.inApp { openPlayer(id) }
+        guard id != lastVideo else { return }
+        if PlayerChoice.inApp {
+            openPlayer(id)
+        } else if lastVideo != nil {
+            // Another video, left to the page's player: it must not stay suspended.
+            web.setAllMediaPlaybackSuspended(false)
+            lastVideo = nil
+        }
     }
 
     private func openPlayer(_ id: String) {
@@ -238,7 +247,14 @@ struct BrowserView: View {
             do {
                 let media = NowPlaying.shared.media?.videoID == id
                     ? NowPlaying.shared.media! : try await Downloader.stream(videoID: id)
-                guard lastVideo == id else { return }   // moved on while loading
+                guard lastVideo == id else {   // moved on while loading
+                    // If another video is loading, the spinner and the suspension are its business.
+                    if lastVideo == nil {
+                        await web.setAllMediaPlaybackSuspended(false)
+                        loading = false
+                    }
+                    return
+                }
                 NowPlaying.shared.play(media)
                 if position > 3 { NowPlaying.shared.model?.seek(position) }
                 showingPlayer = true

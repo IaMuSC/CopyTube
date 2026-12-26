@@ -8,7 +8,8 @@ const core = require('./core');
 const HOME = 'https://www.youtube.com';
 const categories = ['哆啦A夢', '寶可夢', '戰鬥陀螺', '膽大黨', '中文學習', '日文學習', '英文學習', '韓文學習', '新聞'];
 const MEDIA = /\.(mp4|m4a|webm|mp3|mov)$/i;
-const preferences = { preload: path.join(__dirname, 'preload.js'), sandbox: false, contextIsolation: true, nodeIntegration: false };
+// The window shows pages from the internet, so it stays sandboxed.
+const preferences = { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false };
 
 let win, playing, pageBeforeDownload;
 const jobs = [];
@@ -133,6 +134,8 @@ function handle(name, action) {
     return action(...args);
   });
 }
+// The sandboxed preload cannot read files itself.
+ipcMain.on('page-script', (event) => { event.returnValue = fs.readFileSync(path.join(__dirname, 'inject.js'), 'utf8'); });
 const inFolder = (name) => path.join(downloads(), path.basename(name));
 handle('library', () => ({
   files: fs.existsSync(downloads()) ? fs.readdirSync(downloads()).filter((n) => MEDIA.test(n) && !/\.(f\d+|temp)\./.test(n)).sort() : [],
@@ -203,6 +206,10 @@ app.whenReady().then(() => {
     ] },
     { label: '分類', submenu: categories.map((name) =>
       ({ label: name, click: go(`${HOME}/results?search_query=${encodeURIComponent(name)}`) })) },
+    { label: '支持', submenu: [
+      { label: '分享學習用，請支持購買 YouTube Premium', click: () => shell.openExternal('https://www.youtube.com/premium') },
+      { label: '公益捐款：創世基金會', click: () => shell.openExternal('https://www.genesis.org.tw/') },
+    ] },
     { role: 'editMenu' },
   ]));
   if (process.env.SMOKE) return require('./smoke')({ app, win, play, run, core, tool });
@@ -210,4 +217,6 @@ app.whenReady().then(() => {
   checkForUpdate();
 });
 
+// yt-dlp would carry on by itself after the window is gone.
+app.on('before-quit', () => jobs.forEach((job) => stop(job.child)));
 app.on('window-all-closed', () => app.quit());

@@ -16,7 +16,7 @@ function downloadArgs({ id, height, audioKbps, channels, folder, ffmpeg, node })
   return ['--no-playlist', '--newline', '--js-runtimes', `node:${node}`, '--ffmpeg-location', ffmpeg,
     '-N', String(channels), '-f', format,
     ...(height ? ['--merge-output-format', 'mp4'] : ['-x', '--audio-format', 'm4a']),
-    '-o', path.join(folder, `%(title).60B [%(id)s] ${height ? `${height}p` : 'audio'}.%(ext)s`),
+    '-o', path.join(folder, `%(title).60B [%(id)s] ${height ? '%(height)sp' : 'audio'}.%(ext)s`),   // the height actually received
     `https://www.youtube.com/watch?v=${id}`];
 }
 

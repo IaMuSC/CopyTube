@@ -52,16 +52,19 @@ struct StudyView: View {
                 Transcript.save(lines, for: url)
             } catch { self.error = String(localized: "翻譯失敗：\(error.localizedDescription)") }
         }
-        .environment(\.openURL, OpenURLAction { link in
+        .sheet(item: $word) { WordView(word: $0) }
+    }
+
+    /// A tapped word is looked up in the sentence of the line it was tapped in.
+    private func openWord(in sentence: String) -> OpenURLAction {
+        OpenURLAction { link in
             guard link.scheme == "word",
                   let text = URLComponents(url: link, resolvingAgainstBaseURL: false)?.path
             else { return .systemAction }
             player.pause()
-            let sentence = lines.first { $0.id == current }?.text ?? ""
             word = Word(text: text, sentence: sentence)
             return .handled
-        })
-        .sheet(item: $word) { WordView(word: $0) }
+        }
     }
 
     private var setup: some View {
@@ -90,6 +93,7 @@ struct StudyView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(Transcript.tappable(line.text)).tint(.primary)
                             .font(line.id == current ? .title3.bold() : .body)
+                            .environment(\.openURL, openWord(in: line.text))
                         if let translated = line.translation { Text(translated).foregroundStyle(.secondary) }
                     }
                 }

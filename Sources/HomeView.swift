@@ -97,6 +97,17 @@ struct HomeView: View {
                 Toggle(isOn: $playInApp) { Label("點影片直接用內建播放器", systemImage: "play.tv") }
                 Toggle(isOn: $subsHome) { Label("首頁顯示訂閱新片（需登入）", systemImage: "bell.badge.fill") }
                 Toggle(isOn: $blockShorts) { Label("封鎖 Shorts", systemImage: "nosign") }
+                VStack(spacing: 10) {
+                    Text("分享學習用，請支持購買 YouTube Premium").font(.footnote).foregroundStyle(.secondary)
+                    Link(destination: URL(string: "https://www.youtube.com/premium")!) {
+                        Label("YouTube Premium", systemImage: "play.rectangle.fill")
+                    }
+                    Link(destination: URL(string: "https://www.genesis.org.tw/")!) {
+                        Label("公益捐款：創世基金會", systemImage: "heart.circle.fill")
+                    }
+                }
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 44)
             }
             .padding(20)
             .frame(maxWidth: 720)

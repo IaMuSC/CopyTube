@@ -1,3374 +1,3412 @@
 {
- "sourceLanguage": "zh-Hant",
- "strings": {
-  "%@": {},
-  "%@ / %@": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "new",
-      "value": "%1$@ / %2$@"
+ "sourceLanguage" : "zh-Hant",
+ "strings" : {
+  "%@" : {},
+  "%@ / %@" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "new",
+      "value" : "%1$@ / %2$@"
      }
     }
    }
   },
-  "%@ kbps": {},
-  "%@p": {},
-  "Gemini 回應 %lld，請檢查金鑰或額度": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gemini returned %lld. Check your key or quota."
+  "%@ kbps" : {},
+  "%@p" : {},
+  "Gemini 回應 %lld，請檢查金鑰或額度" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Gemini returned %lld. Check your key or quota."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Geminiの応答 %lld。キーか利用枠を確認してください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Geminiの応答 %lld。キーか利用枠を確認してください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gemini 응답 %lld. 키 또는 한도를 확인하세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Gemini 응답 %lld. 키 또는 한도를 확인하세요"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gemini 回應 %lld，請檢查金鑰或額度"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Gemini 回應 %lld，請檢查金鑰或額度"
      }
     }
    }
   },
-  "MyTube": {},
-  "下一頁": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Forward"
+  "MyTube" : {},
+  "下一頁" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Forward"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "進む"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "進む"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "앞으로"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "앞으로"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下一頁"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下一頁"
      }
     }
    }
   },
-  "下載": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Download"
+  "下載" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Download"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載"
      }
     }
    }
   },
-  "下載中 %@%%，請讓 App 保持開啟": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Downloading %@%%. Keep the app open."
+  "下載中 %@%%，請讓 App 保持開啟" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Downloading %@%%. Keep the app open."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード中 %@%%。アプリを開いたままにしてください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード中 %@%%。アプリを開いたままにしてください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드 중 %@%%. 앱을 열어 두세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드 중 %@%%. 앱을 열어 두세요"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載中 %@%%，請讓 App 保持開啟"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載中 %@%%，請讓 App 保持開啟"
      }
     }
    }
   },
-  "下載中 %lld%%，請讓 App 保持開啟": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Downloading %lld%%. Keep the app open."
+  "下載中 %lld%%，請讓 App 保持開啟" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Downloading %lld%%. Keep the app open."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード中 %lld%%。アプリを開いたままにしてください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード中 %lld%%。アプリを開いたままにしてください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드 중 %lld%%. 앱을 열어 두세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드 중 %lld%%. 앱을 열어 두세요"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載中 %lld%%，請讓 App 保持開啟"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載中 %lld%%，請讓 App 保持開啟"
      }
     }
    }
   },
-  "下載失敗：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Download failed: %@"
+  "下載失敗：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Download failed: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロードに失敗しました：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロードに失敗しました：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드 실패: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드 실패: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載失敗：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載失敗：%@"
      }
     }
    }
   },
-  "下載通道": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Connections"
+  "下載通道" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Connections"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "接続数"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "接続数"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "연결 수"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "연결 수"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載通道"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載通道"
      }
     }
    }
   },
-  "中文": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Chinese"
+  "中文" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Chinese"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "中国語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "中国語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "중국어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "중국어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "中文"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "中文"
      }
     }
    }
   },
-  "中文學習": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Learn Chinese"
+  "中文學習" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Learn Chinese"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "中国語学習"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "中国語学習"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "중국어 학습"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "중국어 학습"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "中文學習"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "中文學習"
      }
     }
    }
   },
-  "亮度": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Brightness"
+  "亮度" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Brightness"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "明るさ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "明るさ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "밝기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "밝기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "亮度"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "亮度"
      }
     }
    }
   },
-  "儲存金鑰": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Save key"
+  "儲存金鑰" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Save key"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "キーを保存"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーを保存"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "키 저장"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키 저장"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "儲存金鑰"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "儲存金鑰"
      }
     }
    }
   },
-  "內容地區": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Content region"
+  "內容地區" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Content region"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "コンテンツの地域"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "コンテンツの地域"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "콘텐츠 지역"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "콘텐츠 지역"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "內容地區"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "內容地區"
      }
     }
    }
   },
-  "最愛": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Favorites"
+  "最愛" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Favorites"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "お気に入り"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "お気に入り"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "즐겨찾기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "즐겨찾기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "最愛"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "最愛"
      }
     }
    }
   },
-  "分類": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Categories"
+  "分類" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Categories"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "カテゴリ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "カテゴリ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "카테고리"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "카테고리"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "分類"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "分類"
      }
     }
    }
   },
-  "分類名稱": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Category name"
+  "分類名稱" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Category name"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "カテゴリ名"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "カテゴリ名"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "카테고리 이름"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "카테고리 이름"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "分類名稱"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "分類名稱"
      }
     }
    }
   },
-  "刪除分類": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Delete category"
+  "刪除分類" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Delete category"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "カテゴリを削除"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "カテゴリを削除"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "카테고리 삭제"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "카테고리 삭제"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "刪除分類"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "刪除分類"
      }
     }
    }
   },
-  "加入": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Add"
+  "加入" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Add"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "追加"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "追加"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "추가"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "추가"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "加入"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "加入"
      }
     }
    }
   },
-  "卡通": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cartoons"
+  "卡通" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Cartoons"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "アニメ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "アニメ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "만화"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "만화"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "卡通"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "卡通"
      }
     }
    }
   },
-  "卡通名稱": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cartoon name"
+  "卡通名稱" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Cartoon name"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "作品名"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "作品名"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "만화 이름"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "만화 이름"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "卡通名稱"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "卡通名稱"
      }
     }
    }
   },
-  "取消": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cancel"
+  "取消" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Cancel"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "キャンセル"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キャンセル"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "취소"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "취소"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "取消"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "取消"
      }
     }
    }
   },
-  "只看播放清單": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Playlists only"
+  "只看播放清單" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Playlists only"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "再生リストのみ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再生リストのみ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "재생목록만"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "재생목록만"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "只看播放清單"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "只看播放清單"
      }
     }
    }
   },
-  "只要音樂": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Audio only"
+  "只要音樂" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Audio only"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音声のみ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音声のみ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "오디오만"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "오디오만"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "只要音樂"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "只要音樂"
      }
     }
    }
   },
-  "單字": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Word"
+  "單字" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Word"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "単語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "単語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "단어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "단어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "單字"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "單字"
      }
     }
    }
   },
-  "圖示": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Icon"
+  "圖示" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Icon"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "アイコン"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "アイコン"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "아이콘"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "아이콘"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "圖示"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "圖示"
      }
     }
    }
   },
-  "子母畫面": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Picture in Picture"
+  "子母畫面" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Picture in Picture"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ピクチャインピクチャ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ピクチャインピクチャ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "PIP 모드"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "PIP 모드"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "子母畫面"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "子母畫面"
      }
     }
    }
   },
-  "封鎖 Shorts": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Block Shorts"
+  "封鎖 Shorts" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Block Shorts"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Shortsをブロック"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Shortsをブロック"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Shorts 차단"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Shorts 차단"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "封鎖 Shorts"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "封鎖 Shorts"
      }
     }
    }
   },
-  "已加入最愛": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Added to favorites"
+  "已加入最愛" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Added to favorites"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "お気に入りに追加しました"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "お気に入りに追加しました"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "즐겨찾기에 추가됨"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "즐겨찾기에 추가됨"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "已加入最愛"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "已加入最愛"
      }
     }
    }
   },
-  "影片": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Video"
+  "影片" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Video"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "動画"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "動画"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "동영상"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "동영상"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "影片"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "影片"
      }
     }
    }
   },
-  "影片語言": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Video language"
+  "影片語言" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Video language"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "動画の言語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "動画の言語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "동영상 언어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "동영상 언어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "影片語言"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "影片語言"
      }
     }
    }
   },
-  "後退 10 秒": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Back 10 s"
+  "後退 10 秒" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Back 10 s"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "10秒戻る"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "10秒戻る"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "10초 뒤로"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "10초 뒤로"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "後退 10 秒"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "後退 10 秒"
      }
     }
    }
   },
-  "快進 10 秒": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Forward 10 s"
+  "快進 10 秒" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Forward 10 s"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "10秒進む"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "10秒進む"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "10초 앞으로"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "10초 앞으로"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "快進 10 秒"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "快進 10 秒"
      }
     }
    }
   },
-  "打開影片後，從右側選單點「加入最愛」": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Open a video, then tap Favorite in the bottom bar"
+  "搜尋 YouTube" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Search YouTube"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "動画を開いて、下のバーの「お気に入り」をタップしてください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "YouTubeを検索"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "동영상을 열고 아래 막대의 즐겨찾기를 누르세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "YouTube 검색"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "打開影片後，從右側選單點「加入最愛」"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "搜尋 YouTube"
      }
     }
    }
   },
-  "搜尋 YouTube": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Search YouTube"
+  "搜尋關鍵字（空白就用名稱）" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Search words (name if empty)"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "YouTubeを検索"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "検索ワード（空欄なら名前）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "YouTube 검색"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "검색어 (비우면 이름 사용)"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "搜尋 YouTube"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "搜尋關鍵字（空白就用名稱）"
      }
     }
    }
   },
-  "搜尋關鍵字（空白就用名稱）": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Search words (name if empty)"
+  "播放器" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Player"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "検索ワード（空欄なら名前）"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "プレーヤー"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "검색어 (비우면 이름 사용)"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "플레이어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "搜尋關鍵字（空白就用名稱）"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "播放器"
      }
     }
    }
   },
-  "播放器": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Player"
+  "支援 mp4、mov、m4v、m4a、mp3。同名的 .srt 會當字幕。" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Plays mp4, mov, m4v, m4a, mp3. A .srt file with the same name is used as subtitles."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "プレーヤー"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "mp4、mov、m4v、m4a、mp3に対応。同じ名前の.srtは字幕になります。"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "플레이어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "mp4, mov, m4v, m4a, mp3 지원. 같은 이름의 .srt는 자막으로 사용됩니다."
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "播放器"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "支援 mp4、mov、m4v、m4a、mp3。同名的 .srt 會當字幕。"
      }
     }
    }
   },
-  "支援 mp4、mov、m4v、m4a、mp3。同名的 .srt 會當字幕。": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Plays mp4, mov, m4v, m4a, mp3. A .srt file with the same name is used as subtitles."
+  "整理集數中…" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Sorting episodes…"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "mp4、mov、m4v、m4a、mp3に対応。同じ名前の.srtは字幕になります。"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "話数を整理中…"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "mp4, mov, m4v, m4a, mp3 지원. 같은 이름의 .srt는 자막으로 사용됩니다."
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "회차 정리 중…"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "支援 mp4、mov、m4v、m4a、mp3。同名的 .srt 會當字幕。"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "整理集數中…"
      }
     }
    }
   },
-  "整理集數中…": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Sorting episodes…"
+  "新增分類" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Add category"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "話数を整理中…"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "カテゴリを追加"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "회차 정리 중…"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "카테고리 추가"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "整理集數中…"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新增分類"
      }
     }
    }
   },
-  "新增分類": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Add category"
+  "新增卡通" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Add cartoon"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "カテゴリを追加"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "作品を追加"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "카테고리 추가"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "만화 추가"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新增分類"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新增卡通"
      }
     }
    }
   },
-  "新增卡通": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Add cartoon"
+  "新聞" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "News"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "作品を追加"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ニュース"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "만화 추가"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "뉴스"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新增卡通"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新聞"
      }
     }
    }
   },
-  "新聞": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "News"
+  "日文" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Japanese"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ニュース"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "日本語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "뉴스"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "일본어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新聞"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "日文"
      }
     }
    }
   },
-  "日文": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Japanese"
+  "日文學習" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Learn Japanese"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日本語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "日本語学習"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "일본어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "일본어 학습"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日文"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "日文學習"
      }
     }
    }
   },
-  "日文學習": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Learn Japanese"
+  "更多" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "More"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日本語学習"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "その他"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "일본어 학습"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "더보기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日文學習"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "更多"
      }
     }
    }
   },
-  "更多": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "More"
+  "更換金鑰" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Change key"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "その他"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーを変更"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "더보기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키 변경"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "更多"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "更換金鑰"
      }
     }
    }
   },
-  "更換金鑰": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Change key"
+  "查 iPhone 內建字典" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Look up in iPhone dictionary"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "キーを変更"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "iPhoneの辞書で調べる"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "키 변경"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "iPhone 사전에서 찾기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "更換金鑰"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "查 iPhone 內建字典"
      }
     }
    }
   },
-  "查 iPhone 內建字典": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Look up in iPhone dictionary"
+  "查詢失敗：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Lookup failed: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iPhoneの辞書で調べる"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "取得に失敗しました：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iPhone 사전에서 찾기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "조회 실패: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "查 iPhone 內建字典"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "查詢失敗：%@"
      }
     }
    }
   },
-  "查詢失敗：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Lookup failed: %@"
+  "沒有可播放的檔案" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No playable files"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "取得に失敗しました：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再生できるファイルがありません"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "조회 실패: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "재생할 파일이 없습니다"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "查詢失敗：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "沒有可播放的檔案"
      }
     }
    }
   },
-  "沒有可播放的檔案": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No playable files"
+  "沒有辨識到語音" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No speech found"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "再生できるファイルがありません"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音声が認識されませんでした"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "재생할 파일이 없습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "음성을 인식하지 못했습니다"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "沒有可播放的檔案"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "沒有辨識到語音"
      }
     }
    }
   },
-  "沒有辨識到語音": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No speech found"
+  "無法播放：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Cannot play: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音声が認識されませんでした"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再生できません：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "음성을 인식하지 못했습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "재생할 수 없음: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "沒有辨識到語音"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "無法播放：%@"
      }
     }
    }
   },
-  "無法播放：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cannot play: %@"
+  "照集數排序" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Sort by episode"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "再生できません：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "話数順に並べる"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "재생할 수 없음: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "회차순 정렬"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "無法播放：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "照集數排序"
      }
     }
    }
   },
-  "照集數排序": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Sort by episode"
+  "產生解說" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Explain"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "話数順に並べる"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "解説を作成"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "회차순 정렬"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "설명 만들기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "照集數排序"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "產生解說"
      }
     }
    }
   },
-  "產生解說": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Explain"
+  "產生雙語字幕" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Make bilingual subtitles"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "解説を作成"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "2か国語字幕を作成"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "설명 만들기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "이중 자막 만들기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "產生解說"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "產生雙語字幕"
      }
     }
    }
   },
-  "產生雙語字幕": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Make bilingual subtitles"
+  "畫質" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Video quality"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "2か国語字幕を作成"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "画質"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이중 자막 만들기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "화질"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "產生雙語字幕"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "畫質"
      }
     }
    }
   },
-  "畫質": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Video quality"
+  "筆記" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Notes"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "画質"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ノート"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "화질"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "노트"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "畫質"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "筆記"
      }
     }
    }
   },
-  "筆記": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Notes"
+  "翻譯失敗：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Translation failed: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ノート"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "翻訳に失敗しました：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "노트"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "번역 실패: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "筆記"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "翻譯失敗：%@"
      }
     }
    }
   },
-  "翻譯失敗：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Translation failed: %@"
+  "英文" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "English"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "翻訳に失敗しました：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "英語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "번역 실패: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "영어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "翻譯失敗：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "英文"
      }
     }
    }
   },
-  "英文": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "English"
+  "英文學習" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Learn English"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "英語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "英語学習"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "영어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "영어 학습"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "英文"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "英文學習"
      }
     }
    }
   },
-  "英文學習": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Learn English"
+  "詞性變化與例句（Gemini）" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Forms and examples (Gemini)"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "英語学習"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "活用と例文（Gemini）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "영어 학습"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "활용과 예문 (Gemini)"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "英文學習"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "詞性變化與例句（Gemini）"
      }
     }
    }
   },
-  "詞性變化與例句（Gemini）": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Forms and examples (Gemini)"
+  "請先打開一部影片" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Open a video first"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "活用と例文（Gemini）"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "先に動画を開いてください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "활용과 예문 (Gemini)"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "먼저 동영상을 여세요"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "詞性變化與例句（Gemini）"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "請先打開一部影片"
      }
     }
    }
   },
-  "請先打開一部影片": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Open a video first"
+  "請先搜尋" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Search first"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "先に動画を開いてください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "先に検索してください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "먼저 동영상을 여세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "먼저 검색하세요"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "請先打開一部影片"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "請先搜尋"
      }
     }
    }
   },
-  "請先搜尋": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Search first"
+  "讀取可用畫質…" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Loading qualities…"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "先に検索してください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "画質を読み込み中…"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "먼저 검색하세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "화질 불러오는 중…"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "請先搜尋"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "讀取可用畫質…"
      }
     }
    }
   },
-  "讀取可用畫質…": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Loading qualities…"
+  "讀取失敗：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Loading failed: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "画質を読み込み中…"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "読み込みに失敗しました：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "화질 불러오는 중…"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "불러오기 실패: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "讀取可用畫質…"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "讀取失敗：%@"
      }
     }
    }
   },
-  "讀取失敗：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Loading failed: %@"
+  "貼上你的 Gemini API 金鑰" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Paste your Gemini API key"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "読み込みに失敗しました：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Gemini APIキーを貼り付け"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "불러오기 실패: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Gemini API 키 붙여넣기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "讀取失敗：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "貼上你的 Gemini API 金鑰"
      }
     }
    }
   },
-  "貼上你的 Gemini API 金鑰": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Paste your Gemini API key"
+  "資料夾" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Folder"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gemini APIキーを貼り付け"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "フォルダ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gemini API 키 붙여넣기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "폴더"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "貼上你的 Gemini API 金鑰"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "資料夾"
      }
     }
    }
   },
-  "資料夾": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Folder"
+  "辨識中，長影片需要幾分鐘" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Transcribing. Long videos take a few minutes."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "フォルダ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "認識中。長い動画は数分かかります"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "폴더"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "인식 중. 긴 동영상은 몇 분 걸립니다"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "資料夾"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "辨識中，長影片需要幾分鐘"
      }
     }
    }
   },
-  "辨識中，長影片需要幾分鐘": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Transcribing. Long videos take a few minutes."
+  "辨識失敗：%@" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Transcription failed: %@"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "認識中。長い動画は数分かかります"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "認識に失敗しました：%@"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "인식 중. 긴 동영상은 몇 분 걸립니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "인식 실패: %@"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "辨識中，長影片需要幾分鐘"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "辨識失敗：%@"
      }
     }
    }
   },
-  "辨識失敗：%@": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Transcription failed: %@"
+  "返回" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Back"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "認識に失敗しました：%@"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "戻る"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "인식 실패: %@"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "뒤로"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "辨識失敗：%@"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "返回"
      }
     }
    }
   },
-  "返回": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Back"
+  "返回播放器" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Back to player"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "戻る"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "プレーヤーに戻る"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "뒤로"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "플레이어로 돌아가기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "返回"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "返回播放器"
      }
     }
    }
   },
-  "返回播放器": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Back to player"
+  "這一頁沒有找到影片" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No videos found on this page"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "プレーヤーに戻る"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "このページに動画がありません"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "플레이어로 돌아가기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "이 페이지에 동영상이 없습니다"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "返回播放器"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "這一頁沒有找到影片"
      }
     }
    }
   },
-  "這一頁沒有找到影片": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No videos found on this page"
+  "運動健身" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Fitness"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "このページに動画がありません"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "フィットネス"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이 페이지에 동영상이 없습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "운동"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "這一頁沒有找到影片"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "運動健身"
      }
     }
    }
   },
-  "運動健身": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Fitness"
+  "選擇資料夾" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Choose folder"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "フィットネス"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "フォルダを選択"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "운동"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "폴더 선택"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "運動健身"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "選擇資料夾"
      }
     }
    }
   },
-  "選擇資料夾": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Choose folder"
+  "還沒有收藏" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No favorites yet"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "フォルダを選択"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "お気に入りはまだありません"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "폴더 선택"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "즐겨찾기가 없습니다"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "選擇資料夾"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "還沒有收藏"
      }
     }
    }
   },
-  "還沒有收藏": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No favorites yet"
+  "重新整理" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Reload"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "お気に入りはまだありません"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再読み込み"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "즐겨찾기가 없습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "새로고침"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "還沒有收藏"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "重新整理"
      }
     }
    }
   },
-  "重新整理": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Reload"
+  "重試" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Retry"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "再読み込み"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再試行"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "새로고침"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다시 시도"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "重新整理"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "重試"
      }
     }
    }
   },
-  "重試": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Retry"
+  "金鑰只存在這支手機。查詢時會把這個單字和句子傳給 Google。" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "The key stays on this phone. Looking up sends this word and sentence to Google."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "再試行"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーはこのiPhoneにのみ保存されます。検索時は単語と文がGoogleに送信されます。"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다시 시도"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키는 이 휴대폰에만 저장됩니다. 조회 시 단어와 문장이 Google로 전송됩니다."
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "重試"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "金鑰只存在這支手機。查詢時會把這個單字和句子傳給 Google。"
      }
     }
    }
   },
-  "金鑰只存在這支手機。查詢時會把這個單字和句子傳給 Google。": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "The key stays on this phone. Looking up sends this word and sentence to Google."
+  "開始下載" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Start download"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "キーはこのiPhoneにのみ保存されます。検索時は単語と文がGoogleに送信されます。"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード開始"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "키는 이 휴대폰에만 저장됩니다. 조회 시 단어와 문장이 Google로 전송됩니다."
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드 시작"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "金鑰只存在這支手機。查詢時會把這個單字和句子傳給 Google。"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "開始下載"
      }
     }
    }
   },
-  "開始下載": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Start download"
+  "關閉" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Close"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード開始"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "閉じる"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드 시작"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "닫기"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "開始下載"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "關閉"
      }
     }
    }
   },
-  "關閉": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Close"
+  "韓文" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Korean"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "閉じる"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "韓国語"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "닫기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "한국어"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "關閉"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "韓文"
      }
     }
    }
   },
-  "韓文": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Korean"
+  "韓文學習" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Learn Korean"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "韓国語"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "韓国語学習"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "한국어"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "한국어 학습"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "韓文"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "韓文學習"
      }
     }
    }
   },
-  "韓文學習": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Learn Korean"
+  "音質" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Audio quality"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "韓国語学習"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音質"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "한국어 학습"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "음질"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "韓文學習"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音質"
      }
     }
    }
   },
-  "音質": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Audio quality"
+  "音量" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Volume"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音質"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音量"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "음질"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "음량"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音質"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音量"
      }
     }
    }
   },
-  "音量": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Volume"
+  "類型" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Type"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音量"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "種類"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "음량"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "유형"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "音量"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "類型"
      }
     }
    }
   },
-  "類型": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Type"
+  "首頁" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Home"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "種類"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ホーム"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "유형"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "홈"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "類型"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "首頁"
      }
     }
    }
   },
-  "首頁": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Home"
+  "首頁顯示訂閱新片（需登入）" : {
+   "extractionState" : "stale",
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Show subscriptions on home (sign in)"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ホーム"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ホームに登録チャンネルの新着（要ログイン）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "홈"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "홈에 구독 새 영상 표시 (로그인 필요)"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "首頁"
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "首頁顯示訂閱新片（需登入）"
      }
     }
    }
   },
-  "首頁顯示訂閱新片（需登入）": {
-   "extractionState": "stale",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Show subscriptions on home (sign in)"
+  "更新" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "更新"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ホームに登録チャンネルの新着（要ログイン）"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Update"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "홈에 구독 새 영상 표시 (로그인 필요)"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "更新"
      }
     },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "首頁顯示訂閱新片（需登入）"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "업데이트"
      }
     }
    }
   },
-  "更新": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "更新"
+  "加入新影片" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "加入新影片"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Update"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Add new videos"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "更新"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新しい動画を追加"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "업데이트"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "새 동영상 추가"
      }
     }
    }
   },
-  "加入新影片": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "加入新影片"
+  "重新搜尋排序" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "重新搜尋排序"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Add new videos"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Search and sort again"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新しい動画を追加"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "検索し直して並べる"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "새 동영상 추가"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다시 검색해 정렬"
      }
     }
    }
   },
-  "重新搜尋排序": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "重新搜尋排序"
+  "新增 %lld 部" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新增 %lld 部"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Search and sort again"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Added %lld"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "検索し直して並べる"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%lld件追加"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다시 검색해 정렬"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%lld개 추가"
      }
     }
    }
   },
-  "新增 %lld 部": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新增 %lld 部"
+  "已整理的清單" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "已整理的清單"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Added %lld"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Saved episode lists"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld件追加"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "保存した話数リスト"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld개 추가"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "저장한 회차 목록"
      }
     }
    }
   },
-  "已整理的清單": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "已整理的清單"
+  "刪除" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "刪除"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Saved episode lists"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Delete"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "保存した話数リスト"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "削除"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "저장한 회차 목록"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "삭제"
      }
     }
    }
   },
-  "刪除": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "刪除"
+  "編輯" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "編輯"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Delete"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Edit"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "削除"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "編集"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "삭제"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "편집"
      }
     }
    }
   },
-  "編輯": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "編輯"
+  "完成" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "完成"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Edit"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Done"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "編集"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "完了"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "편집"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "완료"
      }
     }
    }
   },
-  "完成": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "完成"
+  "恢復預設分類" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "恢復預設分類"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Done"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Restore defaults"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "完了"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "初期カテゴリに戻す"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "완료"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "기본 카테고리 복원"
      }
     }
    }
   },
-  "恢復預設分類": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "恢復預設分類"
+  "點影片用內建播放器（畫質 360p）" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "點影片用內建播放器（畫質 360p）"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restore defaults"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Open videos in the app's player (360p)"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "初期カテゴリに戻す"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "動画を内蔵プレーヤーで開く（360p）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "기본 카테고리 복원"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "동영상을 내장 플레이어로 열기 (360p)"
      }
     }
    }
   },
-  "點影片用內建播放器（畫質 360p）": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "點影片用內建播放器（畫質 360p）"
+  "在 Finder 中顯示下載資料夾" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "在 Finder 中顯示下載資料夾"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Open videos in the app's player (360p)"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Show downloads in Finder"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "動画を内蔵プレーヤーで開く（360p）"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロードをFinderで表示"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "동영상을 내장 플레이어로 열기 (360p)"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Finder에서 다운로드 보기"
      }
     }
    }
   },
-  "在 Finder 中顯示下載資料夾": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "在 Finder 中顯示下載資料夾"
+  "移除" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "移除"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Show downloads in Finder"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Remove"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロードをFinderで表示"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "削除"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Finder에서 다운로드 보기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "제거"
      }
     }
    }
   },
-  "移除": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "移除"
+  "下載中" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載中"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Remove"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Downloading"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "削除"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード中"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "제거"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드 중"
      }
     }
    }
   },
-  "下載中": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載中"
+  "已下載" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "已下載"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Downloading"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Downloaded"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード中"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード済み"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드 중"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드됨"
      }
     }
    }
   },
-  "已下載": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "已下載"
+  "請讓 App 保持開啟" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "請讓 App 保持開啟"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Downloaded"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Keep the app open"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード済み"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "アプリを開いたままにしてください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드됨"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "앱을 열어 두세요"
      }
     }
    }
   },
-  "請讓 App 保持開啟": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "請讓 App 保持開啟"
+  "還沒有下載的檔案" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "還沒有下載的檔案"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Keep the app open"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Nothing downloaded yet"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "アプリを開いたままにしてください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロードしたファイルはありません"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "앱을 열어 두세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드한 파일이 없습니다"
      }
     }
    }
   },
-  "還沒有下載的檔案": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "還沒有下載的檔案"
+  "播放其他資料夾" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "播放其他資料夾"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nothing downloaded yet"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Play from another folder"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロードしたファイルはありません"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "別のフォルダから再生"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드한 파일이 없습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다른 폴더에서 재생"
      }
     }
    }
   },
-  "播放其他資料夾": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "播放其他資料夾"
+  "下載完成，請到「下載」查看" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "下載完成，請到「下載」查看"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Play from another folder"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Finished. See Downloads."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "別のフォルダから再生"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "完了しました。「ダウンロード」で確認してください"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다른 폴더에서 재생"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "완료. 다운로드에서 확인하세요"
      }
     }
    }
   },
-  "下載完成，請到「下載」查看": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下載完成，請到「下載」查看"
+  "這部影片已經下載過或正在下載" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "這部影片已經下載過或正在下載"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Finished. See Downloads."
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Already downloaded or downloading"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "完了しました。「ダウンロード」で確認してください"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード済み、またはダウンロード中です"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "완료. 다운로드에서 확인하세요"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "이미 다운로드했거나 다운로드 중입니다"
      }
     }
    }
   },
-  "這部影片已經下載過或正在下載": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "這部影片已經下載過或正在下載"
+  "仍要下載" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "仍要下載"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Already downloaded or downloading"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Download anyway"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード済み、またはダウンロード中です"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "それでもダウンロード"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이미 다운로드했거나 다운로드 중입니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "그래도 다운로드"
      }
     }
    }
   },
-  "仍要下載": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "仍要下載"
+  "候選中" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "候選中"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Download anyway"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Waiting"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "それでもダウンロード"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "待機中"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "그래도 다운로드"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "대기 중"
      }
     }
    }
   },
-  "候選中": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "候選中"
+  "已下載的影片" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "已下載的影片"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Waiting"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Downloaded videos"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "待機中"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ダウンロード済みの動画"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "대기 중"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "다운로드한 동영상"
      }
     }
    }
   },
-  "已下載的影片": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "已下載的影片"
+  "自動" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "自動"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Downloaded videos"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Auto"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ダウンロード済みの動画"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "自動"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다운로드한 동영상"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자동"
      }
     }
    }
   },
-  "自動": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "自動"
+  "自動（流暢度優先）" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "自動（流暢度優先）"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Auto"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Auto (smooth first)"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "自動"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "自動（なめらかさ優先）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "자동"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자동 (끊김 없이)"
      }
     }
    }
   },
-  "自動（流暢度優先）": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "自動（流暢度優先）"
+  "點影片直接用內建播放器" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "點影片直接用內建播放器"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Auto (smooth first)"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Open videos straight in the app's player"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "自動（なめらかさ優先）"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "動画を内蔵プレーヤーで直接開く"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "자동 (끊김 없이)"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "동영상을 내장 플레이어로 바로 열기"
      }
     }
    }
   },
-  "點影片直接用內建播放器": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "點影片直接用內建播放器"
+  "背景播放" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "背景播放"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Open videos straight in the app's player"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Play in background"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "動画を内蔵プレーヤーで直接開く"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "バックグラウンド再生"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "동영상을 내장 플레이어로 바로 열기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "백그라운드 재생"
      }
     }
    }
   },
-  "背景播放": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "背景播放"
+  "全螢幕" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "全螢幕"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Play in background"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Full screen"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "バックグラウンド再生"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "全画面"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "백그라운드 재생"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "전체 화면"
      }
     }
    }
   },
-  "全螢幕": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "全螢幕"
+  "字幕開" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕開"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Full screen"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Subtitles on"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "全画面"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕オン"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "전체 화면"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 켬"
      }
     }
    }
   },
-  "字幕開": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕開"
+  "字幕關" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕關"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Subtitles on"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Subtitles off"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕オン"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕オフ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "자막 켬"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 끔"
      }
     }
    }
   },
-  "字幕關": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕關"
+  "字幕讀取中" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕讀取中"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Subtitles off"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Loading subtitles"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕オフ"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を読み込み中"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "자막 끔"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 불러오는 중"
      }
     }
    }
   },
-  "字幕讀取中": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕讀取中"
+  "這部影片沒有字幕" : {
+   "localizations" : {
+    "zh-Hant" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "這部影片沒有字幕"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Loading subtitles"
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No subtitles for this video"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "字幕を読み込み中"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "この動画には字幕がありません"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "자막 불러오는 중"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "이 동영상에는 자막이 없습니다"
      }
     }
    }
   },
-  "這部影片沒有字幕": {
-   "localizations": {
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "這部影片沒有字幕"
+  "有新版本" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Update available"
      }
     },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No subtitles for this video"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "新しいバージョンがあります"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "この動画には字幕がありません"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "새 버전이 있습니다"
      }
+    }
+   }
+  },
+  "查看" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "View"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "表示"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "보기"
+     }
+    }
+   }
+  },
+  "稍後" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Later"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "後で"
+     }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이 동영상에는 자막이 없습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "나중에"
      }
     }
    }
   },
-  "有新版本": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Update available"
+  "分享學習用，請支持購買 YouTube Premium" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Shared for learning. Please support YouTube by buying Premium."
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "新しいバージョンがあります"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "学習用に共有しています。YouTube Premiumの購入で応援してください。"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "새 버전이 있습니다"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "학습용으로 공유합니다. YouTube Premium 구매로 응원해 주세요."
      }
     }
    }
   },
-  "查看": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "View"
+  "公益捐款：創世基金會" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Charity donation: Genesis Social Welfare Foundation"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "表示"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "寄付：創世基金会（台湾の福祉団体）"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "보기"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "기부: 창세기금회(대만 복지재단)"
      }
     }
    }
   },
-  "稍後": {
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Later"
+  "打開影片後，點工具列的愛心" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Open a video, then tap the heart in the toolbar"
      }
     },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "後で"
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "動画を開き、ツールバーのハートをタップ"
      }
     },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "나중에"
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "영상을 열고 도구 막대의 하트를 누르세요"
      }
     }
    }
   }
  },
- "version": "1.0"
+ "version" : "1.0"
 }

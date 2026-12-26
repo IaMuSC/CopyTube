@@ -11,3 +11,4 @@ desktop/dist/
 desktop/inject.js
 desktop/bin/
 scripts/device.env
+graphify-out/
