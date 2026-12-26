@@ -14,6 +14,8 @@
 - Unknown words: tap a word in the subtitles for its forms and examples (bring your own Gemini key).
 - Stay with the lesson: no ad interruptions.
 - Cartoons with kids: a cartoon category with episodes in order.
+- AI translation (bring your own key: Gemini or an OpenAI-compatible service): live while playing, or a whole downloaded video ahead of time. (iPhone / Mac)
+- Subtitle files: saved as `.srt` with each download; import, export and nudge the timing. Drag categories into your order; check for updates by hand, or turn automatic checks off.
 
 ## Features
 

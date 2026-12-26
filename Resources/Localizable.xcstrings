@@ -304,7 +304,6 @@
    }
   },
   "儲存金鑰" : {
-   "extractionState" : "stale",
    "localizations" : {
     "en" : {
      "stringUnit" : {
@@ -322,12 +321,6 @@
      "stringUnit" : {
       "state" : "translated",
       "value" : "키 저장"
-     }
-    },
-    "zh-Hant" : {
-     "stringUnit" : {
-      "state" : "translated",
-      "value" : "儲存金鑰"
      }
     }
    }
@@ -3601,6 +3594,600 @@
      "stringUnit" : {
       "state" : "translated",
       "value" : "자막"
+     }
+    }
+   }
+  },
+  "AI 回應 %lld，請檢查金鑰、型號或額度" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI returned %lld. Check the key, model or quota"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AIの応答 %lld。キー・モデル・利用枠を確認してください"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 응답 %lld. 키, 모델, 한도를 확인하세요"
+     }
+    }
+   }
+  },
+  "AI 服務" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI service"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AIサービス"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 서비스"
+     }
+    }
+   }
+  },
+  "OpenAI 相容" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "OpenAI compatible"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "OpenAI互換"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "OpenAI 호환"
+     }
+    }
+   }
+  },
+  "伺服器網址" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Server address"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "サーバーURL"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "서버 주소"
+     }
+    }
+   }
+  },
+  "型號名稱" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Model name"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "モデル名"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "모델 이름"
+     }
+    }
+   }
+  },
+  "向服務商查詢型號名稱" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "The model name from your provider"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "提供元のモデル名"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "서비스의 모델 이름"
+     }
+    }
+   }
+  },
+  "API 金鑰" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "API key"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "APIキー"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "API 키"
+     }
+    }
+   }
+  },
+  "金鑰已儲存" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Key saved"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーを保存済み"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키 저장됨"
+     }
+    }
+   }
+  },
+  "移除金鑰" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Remove key"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーを削除"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키 삭제"
+     }
+    }
+   }
+  },
+  "貼上 API 金鑰" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Paste your API key"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "APIキーを貼り付け"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "API 키 붙여넣기"
+     }
+    }
+   }
+  },
+  "播放時用 AI 即時翻譯" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Translate with AI while playing"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "再生中にAIで翻訳"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "재생 중 AI 번역"
+     }
+    }
+   }
+  },
+  "金鑰只存在這台裝置。翻譯時會把字幕和片名傳給你選的服務，費用算在你的帳號。" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "The key stays on this device. Subtitles and the title are sent to the service you choose, billed to your account."
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "キーはこの端末にのみ保存されます。字幕とタイトルは選んだサービスに送信され、料金はあなたのアカウントに発生します。"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "키는 이 기기에만 저장됩니다. 자막과 제목이 선택한 서비스로 전송되며 요금은 본인 계정에 청구됩니다."
+     }
+    }
+   }
+  },
+  "AI 翻譯設定" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI translation settings"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI翻訳の設定"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 번역 설정"
+     }
+    }
+   }
+  },
+  "AI 即時翻譯" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Live AI translation"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AIリアルタイム翻訳"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 실시간 번역"
+     }
+    }
+   }
+  },
+  "AI 翻譯" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Translate with AI"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AIで翻訳"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 번역"
+     }
+    }
+   }
+  },
+  "詞性變化與例句（AI）" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Forms and examples (AI)"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "活用と例文（AI）"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "활용과 예문 (AI)"
+     }
+    }
+   }
+  },
+  "設定 AI 服務" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Set up an AI service"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AIサービスを設定"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "AI 서비스 설정"
+     }
+    }
+   }
+  },
+  "匯入原文字幕檔" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Import original subtitles"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "原文字幕を読み込む"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "원문 자막 가져오기"
+     }
+    }
+   }
+  },
+  "匯入譯文字幕檔" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Import translated subtitles"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "訳文字幕を読み込む"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "번역 자막 가져오기"
+     }
+    }
+   }
+  },
+  "字幕提早 0.5 秒" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Subtitles 0.5 s earlier"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を0.5秒早く"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 0.5초 앞당기기"
+     }
+    }
+   }
+  },
+  "字幕延後 0.5 秒" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Subtitles 0.5 s later"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を0.5秒遅く"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 0.5초 늦추기"
+     }
+    }
+   }
+  },
+  "讀不到字幕，請選 UTF-8 的 .srt 檔" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No subtitles found. Pick a UTF-8 .srt file"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を読めません。UTF-8の.srtを選んでください"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막을 읽을 수 없습니다. UTF-8 .srt 파일을 선택하세요"
+     }
+    }
+   }
+  },
+  "無法檢查更新，請確認網路" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Could not check. Check your connection"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "確認できません。ネットワークを確認してください"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "확인할 수 없습니다. 네트워크를 확인하세요"
+     }
+    }
+   }
+  },
+  "已是最新版本" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "You are up to date"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "最新版です"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "최신 버전입니다"
+     }
+    }
+   }
+  },
+  "自動檢查更新" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Check for updates automatically"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "アップデートを自動確認"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "업데이트 자동 확인"
+     }
+    }
+   }
+  },
+  "檢查更新（目前 %@）" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Check for updates (now %@)"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "アップデートを確認（現在 %@）"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "업데이트 확인 (현재 %@)"
+     }
+    }
+   }
+  },
+  "拖曳分類可以調整順序" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Drag categories to reorder"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "ドラッグして並べ替え"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "끌어서 순서를 바꿉니다"
      }
     }
    }

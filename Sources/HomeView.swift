@@ -37,6 +37,9 @@ struct HomeView: View {
     @AppStorage("hiddenCategories") private var hidden = ""   // ids of removed built-in ones
     private var gone: Set<String> { Set(hidden.split(separator: "\n").map(String.init)) }
     @State private var cartoons = false
+    @State private var aiSettings = false
+    @AppStorage("autoUpdate") private var autoUpdate = true
+    @AppStorage("categoryOrder") private var order = ""     // ids, one per line, as dragged
     #if DEBUG
     @State private var testPlayer = false
     #endif
@@ -73,19 +76,20 @@ struct HomeView: View {
                     if !gone.isEmpty && editing { Button("恢復預設分類") { hidden = "" } }
                     Button(editing ? "完成" : "編輯") { editing.toggle() }
                 }
+                if editing { Text("拖曳分類可以調整順序").font(.caption).foregroundStyle(.secondary) }
                 grid {
-                    if !gone.contains("cartoons") {
-                        removable(Text("卡通"), TileIcon(symbol: "tv.fill", color: Theme.orange), remove: { hide("cartoons") }) { cartoons = true }
-                    }
-                    ForEach(categories.filter { !gone.contains($0.id) }) { category in
-                        removable(Text(category.name), category.icon, remove: { hide(category.id) }) {
-                            search(category.query(region))
-                        }
-                    }
-                    ForEach(custom.items) { category in
-                        removable(Text(verbatim: category.name), TileIcon(symbol: category.icon, color: .teal),
-                                  remove: { custom.items.removeAll { $0.id == category.id } }) {
-                            search(category.query)
+                    ForEach(entries) { entry in
+                        if editing {
+                            removable(entry)
+                                .draggable(entry.id) { Tile(title: entry.title, icon: entry.icon).frame(width: 110) }
+                                .dropDestination(for: String.self) { dropped, _ in
+                                    guard let moved = dropped.first else { return false }
+                                    withAnimation { move(moved, to: entry.id) }
+                                    return true
+                                }
+                        } else {
+                            tile(entry.title, entry.icon, action: entry.open)
+                                .contextMenu { Button("刪除分類", systemImage: "trash", role: .destructive, action: entry.remove) }
                         }
                     }
                     tile(Text("新增分類"), TileIcon(symbol: "plus", color: .gray)) { adding = true }
@@ -97,6 +101,11 @@ struct HomeView: View {
                 Toggle(isOn: $playInApp) { Label("點影片直接用內建播放器", systemImage: "play.tv") }
                 Toggle(isOn: $subsHome) { Label("首頁顯示訂閱新片（需登入）", systemImage: "bell.badge.fill") }
                 Toggle(isOn: $blockShorts) { Label("封鎖 Shorts", systemImage: "nosign") }
+                Button { aiSettings = true } label: { Label("AI 翻譯設定", systemImage: "sparkles") }
+                Toggle(isOn: $autoUpdate) { Label("自動檢查更新", systemImage: "arrow.triangle.2.circlepath") }
+                Button { Task { await Updater.shared.check(byHand: true) } } label: {
+                    Label("檢查更新（目前 \(Updater.shared.installed)）", systemImage: "arrow.down.app")
+                }
                 VStack(spacing: 10) {
                     Text("分享學習用，請支持購買 YouTube Premium").font(.footnote).foregroundStyle(.secondary)
                     Link(destination: URL(string: "https://www.youtube.com/premium")!) {
@@ -126,6 +135,7 @@ struct HomeView: View {
             if NowPlaying.shared.media != nil { NowPlayingScreen() } else { DownloadsView(closable: true) }
         }
         .sheet(isPresented: $adding) { AddCategoryView() }
+        .sheet(isPresented: $aiSettings) { AISettingsView() }
         .sheet(isPresented: $cartoons) {
             CartoonView(pick: { show in cartoons = false; search(show + " " + region.dubbed) },
                         openSaved: { name in cartoons = false; search(name, series: name) })
@@ -142,18 +152,52 @@ struct HomeView: View {
 
     private func hide(_ id: String) { hidden += id + "\n" }
 
-    /// A category tile: delete it with the red badge while editing, or by long press.
-    private func removable(_ title: Text, _ icon: TileIcon,
-                           remove: @escaping () -> Void, open: @escaping () -> Void) -> some View {
-        tile(title, icon) { if !editing { open() } }
-            .contextMenu { Button("刪除分類", systemImage: "trash", role: .destructive, action: remove) }
+    private struct Entry: Identifiable {
+        let id: String
+        let title: Text
+        let icon: TileIcon
+        let open: () -> Void
+        let remove: () -> Void
+    }
+
+    /// Every category on show, in the dragged order; ones never dragged keep their place at the end.
+    private var entries: [Entry] {
+        var all: [Entry] = []
+        if !gone.contains("cartoons") {
+            all.append(Entry(id: "cartoons", title: Text("卡通"), icon: TileIcon(symbol: "tv.fill", color: Theme.orange),
+                             open: { cartoons = true }, remove: { hide("cartoons") }))
+        }
+        all += categories.filter { !gone.contains($0.id) }.map { category in
+            Entry(id: category.id, title: Text(category.name), icon: category.icon,
+                  open: { search(category.query(region)) }, remove: { hide(category.id) })
+        }
+        all += custom.items.map { category in
+            Entry(id: category.id.uuidString, title: Text(verbatim: category.name),
+                  icon: TileIcon(symbol: category.icon, color: .teal),
+                  open: { search(category.query) }, remove: { custom.items.removeAll { $0.id == category.id } })
+        }
+        let saved = order.split(separator: "\n").map(String.init)
+        return all.enumerated().sorted {
+            (saved.firstIndex(of: $0.element.id) ?? saved.count, $0.offset)
+                < (saved.firstIndex(of: $1.element.id) ?? saved.count, $1.offset)
+        }.map(\.element)
+    }
+
+    private func move(_ id: String, to target: String) {
+        var ids = entries.map(\.id)
+        guard let from = ids.firstIndex(of: id), let to = ids.firstIndex(of: target), from != to else { return }
+        ids.insert(ids.remove(at: from), at: to)
+        order = ids.joined(separator: "\n")
+    }
+
+    /// A tile in editing mode, with the red delete badge.
+    private func removable(_ entry: Entry) -> some View {
+        Tile(title: entry.title, icon: entry.icon)
             .overlay(alignment: .topTrailing) {
-                if editing {
-                    Button(action: remove) {
-                        Image(systemName: "minus.circle.fill").font(.title2).foregroundStyle(.white, .red)
-                    }
-                    .padding(4)
+                Button(action: entry.remove) {
+                    Image(systemName: "minus.circle.fill").font(.title2).foregroundStyle(.white, .red)
                 }
+                .padding(4)
             }
     }
 

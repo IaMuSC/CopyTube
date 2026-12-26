@@ -8,6 +8,11 @@
     <string name="new_version">有新版本</string>
     <string name="view">查看</string>
     <string name="later">稍後</string>
+    <string name="check_update">檢查更新</string>
+    <string name="auto_on">自動檢查更新：開</string>
+    <string name="auto_off">自動檢查更新：關</string>
+    <string name="up_to_date">已是最新版本</string>
+    <string name="check_failed">無法檢查更新</string>
     <string-array name="searches">
         <item>哆啦A夢</item>
         <item>寶可夢</item>

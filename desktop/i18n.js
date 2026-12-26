@@ -259,7 +259,11 @@ const table = {
   "en": "Brightness",
   "ja": "明るさ",
   "ko": "밝기"
- }
+ },
+ "已是最新版本": {"en": "You are up to date", "ja": "最新版です", "ko": "최신 버전입니다"},
+ "無法檢查更新，請確認網路": {"en": "Could not check. Check your connection", "ja": "確認できません。ネットワークを確認してください", "ko": "확인할 수 없습니다. 네트워크를 확인하세요"},
+ "檢查更新": {"en": "Check for updates", "ja": "アップデートを確認", "ko": "업데이트 확인"},
+ "自動檢查更新": {"en": "Check automatically", "ja": "自動で確認", "ko": "자동 확인"}
 };
 
 const categories = {"zh": ["哆啦A夢", "寶可夢", "戰鬥陀螺", "膽大黨", "中文學習", "日文學習", "英文學習", "韓文學習", "新聞"], "en": ["Doraemon", "Pokémon", "Beyblade", "Dandadan", "Learn Chinese", "Learn Japanese", "Learn English", "Learn Korean", "News"], "ja": ["ドラえもん", "ポケモン", "ベイブレード", "ダンダダン", "中国語学習", "日本語学習", "英語学習", "韓国語学習", "ニュース"], "ko": ["도라에몽", "포켓몬", "베이블레이드", "단다단", "중국어 배우기", "일본어 배우기", "영어 배우기", "한국어 배우기", "뉴스"]};

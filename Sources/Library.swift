@@ -85,17 +85,28 @@ final class Library: ObservableObject {
                 let video = job.height.flatMap { height in info.videos.first { $0.videoResolution == height } }
                 guard let audio = info.audios.first(where: { Downloader.kbps($0) == job.kbps }) ?? info.audios.first,
                       job.height == nil || video != nil else { throw URLError(.resourceUnavailable) }
-                _ = try await Downloader.download(info, video: video, audio: audio, channels: job.channels,
+                let saved = try await Downloader.download(info, video: video, audio: audio, channels: job.channels,
                                                   into: folder) { value in
                     Task { @MainActor in self.update(job.id) { $0.segments = value } }
                 }
                 jobs.removeAll { $0.id == job.id }
+                saveSubtitles(of: job.videoID, for: saved)
             } catch {
                 // A cancelled job is already gone from the list, so this changes nothing for it.
                 update(job.id) { $0.error = error.localizedDescription; $0.running = false }
             }
             reload()
             startNext()
+        }
+    }
+
+    /// YouTube's subtitles go next to the file, so they are there offline. Not waited for.
+    private func saveSubtitles(of videoID: String, for media: URL) {
+        Task {
+            let lines = await Captions.load(videoID: videoID)
+            guard !lines.isEmpty, FileManager.default.fileExists(atPath: media.path) else { return }
+            Transcript.save(lines, for: media)
+            Transcript.export(lines, for: media)
         }
     }
 
@@ -106,7 +117,9 @@ final class Library: ObservableObject {
     func delete(_ offsets: IndexSet) {
         for i in offsets {
             try? FileManager.default.removeItem(at: files[i])
-            try? FileManager.default.removeItem(at: Transcript.file(for: files[i]))
+            for extra in [Transcript.file(for: files[i])] + Transcript.files(for: files[i]) {
+                try? FileManager.default.removeItem(at: extra)
+            }
         }
         reload()
     }

@@ -1,5 +1,4 @@
 import SwiftUI
-import Security
 
 struct Word: Identifiable {
     let text: String
@@ -7,27 +6,10 @@ struct Word: Identifiable {
     var id: String { text + sentence }
 }
 
-/// The Gemini key lives in the iPhone keychain, never in the code.
-private enum APIKey {
-    static let query: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: "gemini"]
-
-    static func load() -> String {
-        var out: CFTypeRef?
-        let search = query.merging([kSecReturnData: true]) { $1 }
-        SecItemCopyMatching(search as CFDictionary, &out)
-        return (out as? Data).flatMap { String(data: $0, encoding: .utf8) } ?? ""
-    }
-
-    static func save(_ key: String) {
-        SecItemDelete(query as CFDictionary)
-        SecItemAdd(query.merging([kSecValueData: Data(key.utf8)]) { $1 } as CFDictionary, nil)
-    }
-}
-
 struct WordView: View {
     let word: Word
-    @State private var key = APIKey.load()
-    @State private var entered = ""
+    @State private var ready = AI.ready
+    @State private var settings = false
     @State private var explanation = ""
     @State private var busy = false
     @State private var failed = false
@@ -41,25 +23,23 @@ struct WordView: View {
                     Text(word.sentence).foregroundStyle(.secondary)
                     Button("查 iPhone 內建字典", systemImage: "book") { dictionary = true }
                 }
-                Section("詞性變化與例句（Gemini）") {
-                    if key.isEmpty {
-                        SecureField("貼上你的 Gemini API 金鑰", text: $entered)
-                        Button("儲存金鑰") { APIKey.save(entered); key = APIKey.load() }.disabled(entered.isEmpty)
-                        Text("金鑰只存在這支手機。查詢時會把這個單字和句子傳給 Google。").font(.caption)
+                Section("詞性變化與例句（AI）") {
+                    if !ready {
+                        Button("設定 AI 服務", systemImage: "key") { settings = true }
                     } else if busy {
                         ProgressView()
                     } else if explanation.isEmpty {
                         Button("產生解說", systemImage: "sparkles") { ask() }
                     } else {
                         Text(explanation).textSelection(.enabled)
-                        Button("更換金鑰") { APIKey.save(""); key = ""; explanation = "" }
                     }
-                    if !key.isEmpty && failed { Button("重試") { ask() } }
+                    if ready && failed { Button("重試") { ask() } }
                 }
             }
             .navigationTitle("單字")
         }
         .sheet(isPresented: $dictionary) { Dictionary(term: word.text) }
+        .sheet(isPresented: $settings, onDismiss: { ready = AI.ready }) { AISettingsView() }
     }
 
     private func ask() {
@@ -84,26 +64,7 @@ struct WordView: View {
             Give in order: pronunciation, meaning here, part of speech, its inflected forms,
             and three example sentences with translations. Plain text, no Markdown.
             """
-        var request = URLRequest(url: URL(string:
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent")!)
-        request.httpMethod = "POST"
-        request.setValue(key, forHTTPHeaderField: "x-goog-api-key")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["contents": [["parts": [["text": prompt]]]]])
-        let (data, response) = try await URLSession.shared.data(for: request)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard status == 200 else {
-            throw NSError(domain: "Gemini", code: status,
-                          userInfo: [NSLocalizedDescriptionKey: String(localized: "Gemini 回應 \(status)，請檢查金鑰或額度")])
-        }
-        struct Reply: Decodable {
-            struct Candidate: Decodable { let content: Content }
-            struct Content: Decodable { let parts: [Part] }
-            struct Part: Decodable { let text: String? }
-            let candidates: [Candidate]
-        }
-        let reply = try JSONDecoder().decode(Reply.self, from: data)
-        return reply.candidates.first?.content.parts.compactMap(\.text).joined() ?? ""
+        return try await AI.ask(prompt)
     }
 }
 

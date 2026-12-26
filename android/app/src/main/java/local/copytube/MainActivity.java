@@ -17,6 +17,7 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
@@ -94,15 +95,18 @@ public class MainActivity extends Activity {
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         web.loadUrl(YOUTUBE);
-        new Thread(this::checkForUpdate).start();
+        if (getPreferences(MODE_PRIVATE).getBoolean("autoUpdate", true)) new Thread(() -> checkForUpdate(false)).start();
     }
 
-    private void checkForUpdate() {
+    private void checkForUpdate(boolean byHand) {
         try (InputStream in = new URL(LATEST).openStream()) {
             JSONObject release = new JSONObject(new String(in.readAllBytes(), StandardCharsets.UTF_8));
             String tag = release.getString("tag_name");
             String installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            if (!isNewer(tag.replaceFirst("^v", ""), installed)) return;
+            if (!isNewer(tag.replaceFirst("^v", ""), installed)) {
+                if (byHand) toast(R.string.up_to_date);
+                return;
+            }
             Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(release.getString("html_url")));
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;   // closed while checking
@@ -111,8 +115,12 @@ public class MainActivity extends Activity {
                         .setNegativeButton(R.string.later, null).show();
             });
         } catch (Exception ignored) {
-            // Offline or no release yet: ask again next time.
+            if (byHand) toast(R.string.check_failed);   // by itself: ask again next time
         }
+    }
+
+    private void toast(int text) {
+        runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_SHORT).show());
     }
 
     private static boolean isNewer(String found, String installed) {
@@ -132,10 +140,15 @@ public class MainActivity extends Activity {
     }
 
     private void chooseSupport() {
-        String[] names = {getString(R.string.premium), getString(R.string.charity)};
+        boolean auto = getPreferences(MODE_PRIVATE).getBoolean("autoUpdate", true);
+        String[] names = {getString(R.string.premium), getString(R.string.charity), getString(R.string.check_update),
+                getString(auto ? R.string.auto_on : R.string.auto_off)};
         String[] links = {"https://www.youtube.com/premium", "https://www.genesis.org.tw/"};
-        new AlertDialog.Builder(this).setTitle(R.string.shared).setItems(names, (dialog, i) ->
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(links[i])))).show();
+        new AlertDialog.Builder(this).setTitle(R.string.shared).setItems(names, (dialog, i) -> {
+            if (i < 2) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(links[i])));
+            else if (i == 2) new Thread(() -> checkForUpdate(true)).start();
+            else getPreferences(MODE_PRIVATE).edit().putBoolean("autoUpdate", !auto).apply();
+        }).show();
     }
 
     private void chooseCategory() {

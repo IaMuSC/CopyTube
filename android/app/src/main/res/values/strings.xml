@@ -8,6 +8,11 @@
     <string name="new_version">New version</string>
     <string name="view">View</string>
     <string name="later">Later</string>
+    <string name="check_update">Check for updates</string>
+    <string name="auto_on">Auto check: on</string>
+    <string name="auto_off">Auto check: off</string>
+    <string name="up_to_date">You are up to date</string>
+    <string name="check_failed">Could not check for updates</string>
     <string-array name="searches">
         <item>Doraemon</item>
         <item>Pokémon</item>

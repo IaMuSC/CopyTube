@@ -8,6 +8,11 @@
     <string name="new_version">新しいバージョン</string>
     <string name="view">表示</string>
     <string name="later">後で</string>
+    <string name="check_update">アップデートを確認</string>
+    <string name="auto_on">自動確認：オン</string>
+    <string name="auto_off">自動確認：オフ</string>
+    <string name="up_to_date">最新版です</string>
+    <string name="check_failed">確認できません</string>
     <string-array name="searches">
         <item>ドラえもん</item>
         <item>ポケモン</item>

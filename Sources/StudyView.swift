@@ -1,6 +1,7 @@
 import SwiftUI
 import AVKit
 import Translation
+import UniformTypeIdentifiers
 
 /// Video on top, subtitles below that follow along like song lyrics.
 struct StudyView: View {
@@ -14,6 +15,9 @@ struct StudyView: View {
     @State private var translation: TranslationSession.Configuration?
     @State private var word: Word?
     @State private var failures = 0
+    @State private var importing: Bool?          // true: a translation file, false: the original
+    @State private var settings = false
+    @State private var progress: String?
     @AppStorage("studyLanguage") private var language = "en-US"
 
     init(url: URL) {
@@ -30,9 +34,8 @@ struct StudyView: View {
         }
         .onAppear {
             Browser.music.web.pauseAllMediaPlayback()
-            lines = Transcript.load(for: url)
+            lines = Transcript.subtitles(for: url)
             failures = 0
-            if lines.contains(where: { $0.translation == nil }) { translate() }   // failed last time
             observer = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 0.3, preferredTimescale: 600), queue: .main) { time = $0.seconds }
             player.play()
@@ -64,6 +67,76 @@ struct StudyView: View {
             }
         }
         .sheet(item: $word) { WordView(word: $0) }
+        .sheet(isPresented: $settings) { AISettingsView() }
+        .toolbar { subtitleMenu }
+        .fileImporter(isPresented: Binding(get: { importing != nil }, set: { if !$0 { importing = nil } }),
+                      allowedContentTypes: [UTType(filenameExtension: "srt") ?? .plainText, .plainText]) { [importing] result in
+            if case .success(let file) = result { read(file, asTranslation: importing == true) }
+        }
+    }
+
+    private var subtitleMenu: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Menu {
+                Picker("翻譯成", selection: Binding(get: { Captions.language }, set: { Captions.language = $0 })) {
+                    ForEach(Captions.languages, id: \.code) { Text(verbatim: $0.name).tag($0.code) }
+                }
+                .pickerStyle(.menu)
+                Button("AI 翻譯", systemImage: "sparkles") { AI.ready ? translateWithAI() : (settings = true) }
+                    .disabled(lines.isEmpty || progress != nil)
+                Divider()
+                Button("匯入原文字幕檔", systemImage: "square.and.arrow.down") { importing = false }
+                Button("匯入譯文字幕檔", systemImage: "square.and.arrow.down.on.square") { importing = true }
+                    .disabled(lines.isEmpty)
+                ForEach(Transcript.files(for: url), id: \.self) { file in
+                    ShareLink(item: file) { Label(file.lastPathComponent, systemImage: "square.and.arrow.up") }
+                }
+                Divider()
+                Button("字幕提早 0.5 秒", systemImage: "gobackward") { shift(-0.5) }.disabled(lines.isEmpty)
+                Button("字幕延後 0.5 秒", systemImage: "goforward") { shift(0.5) }.disabled(lines.isEmpty)
+                Button("AI 翻譯設定", systemImage: "gearshape") { settings = true }
+            } label: { Label("字幕", systemImage: "captions.bubble") }
+        }
+    }
+
+    private func keep() {
+        Transcript.save(lines, for: url)
+        Transcript.export(lines, for: url)
+    }
+
+    private func shift(_ seconds: Double) {
+        lines = lines.map { Line(start: max($0.start + seconds, 0), end: max($0.end + seconds, 0),
+                                 text: $0.text, translation: $0.translation) }
+        keep()
+    }
+
+    /// A translation file is matched to the lines by time; an original file replaces them.
+    private func read(_ file: URL, asTranslation: Bool) {
+        let allowed = file.startAccessingSecurityScopedResource()
+        defer { if allowed { file.stopAccessingSecurityScopedResource() } }
+        let found = (try? String(contentsOf: file, encoding: .utf8)).map(Transcript.parse(srt:)) ?? []
+        guard !found.isEmpty else { return error = String(localized: "讀不到字幕，請選 UTF-8 的 .srt 檔") }
+        error = nil
+        lines = asTranslation ? Captions.paired(lines, with: found) : found
+        keep()
+    }
+
+    private func translateWithAI() {
+        error = nil
+        progress = "0/\(lines.count)"
+        Task {
+            var done: Set<Int> = []
+            do {
+                try await AI.translate(lines, id: url.lastPathComponent, title: url.deletingPathExtension().lastPathComponent,
+                                       position: { time }) { i, text in
+                    lines[i].translation = text
+                    done.insert(i)
+                    progress = "\(done.count)/\(lines.count)"
+                }
+                keep()
+            } catch { self.error = String(localized: "翻譯失敗：\(error.localizedDescription)") }
+            progress = nil
+        }
     }
 
     /// A tapped word is looked up in the sentence of the line it was tapped in.
@@ -112,7 +185,10 @@ struct StudyView: View {
                 .listRowBackground(line.id == current ? Color.accentColor.opacity(0.12) : nil)
             }
             .listStyle(.plain)
-            .safeAreaInset(edge: .bottom) { if let error { Text(error).font(.caption).foregroundStyle(.red) } }
+            .safeAreaInset(edge: .bottom) {
+                if let progress { Label(progress, systemImage: "sparkles").font(.caption) }
+                if let error { Text(error).font(.caption).foregroundStyle(.red) }
+            }
             .onChange(of: current) { _, id in withAnimation { scroll.scrollTo(id, anchor: .center) } }
         }
     }

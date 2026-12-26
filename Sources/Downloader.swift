@@ -42,8 +42,11 @@ enum Downloader {
 
     /// What to play online: the adaptive stream, or the single 360p file if a video has none.
     static func stream(videoID: String) async throws -> Media {
-        if let streaming = try? await Streaming.load(videoID: videoID) {
-            return Media(url: streaming.master, title: streaming.title, videoID: videoID, streaming: streaming)
+        // It now and then fails once; without it there is only 360p and no choices.
+        for _ in 1...2 {
+            if let streaming = try? await Streaming.load(videoID: videoID) {
+                return Media(url: streaming.master, title: streaming.title, videoID: videoID, streaming: streaming)
+            }
         }
         let youtube = YouTube(videoID: videoID, methods: [.local])
         let streams = try await youtube.streams

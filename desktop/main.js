@@ -182,15 +182,21 @@ handle('download', async (options) => {
   await page('library.html');
 });
 
-async function checkForUpdate() {
+const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
+const autoUpdate = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')).autoUpdate !== false; } catch { return true; } };
+
+async function checkForUpdate(byHand) {
   try {
     const reply = await net.fetch('https://api.github.com/repos/IaMuSC/CopyTube/releases/latest');
     const release = await reply.json();
-    if (!reply.ok || !core.isNewer(release.tag_name, app.getVersion())) return;
+    if (!reply.ok) throw new Error(`GitHub ${reply.status}`);
+    if (!core.isNewer(release.tag_name, app.getVersion())) return byHand && message(t('已是最新版本'));
     const { response } = await dialog.showMessageBox(win,
       { message: `${t('有新版本')} ${release.tag_name}`, buttons: [t('查看'), t('稍後')], cancelId: 1 });
     if (response === 0) await shell.openExternal(release.html_url);
-  } catch { /* offline: ask again next time */ }
+  } catch {
+    if (byHand) await message(t('無法檢查更新，請確認網路'));   // by itself: ask again next time
+  }
 }
 
 app.whenReady().then(() => {
@@ -201,7 +207,11 @@ app.whenReady().then(() => {
       { label: 'YouTube', accelerator: 'CmdOrCtrl+1', click: go(HOME) },
       { label: 'YouTube Music', accelerator: 'CmdOrCtrl+2', click: go('https://music.youtube.com') },
       { label: t('上一頁'), accelerator: 'Alt+Left', click: () => win.webContents.navigationHistory.goBack() },
-      { role: 'reload' }, { role: 'togglefullscreen' }, { role: 'quit' },
+      { role: 'reload' }, { role: 'togglefullscreen' }, { type: 'separator' },
+      { label: t('檢查更新'), click: () => checkForUpdate(true) },
+      { label: t('自動檢查更新'), type: 'checkbox', checked: autoUpdate(),
+        click: (item) => fs.writeFileSync(settingsFile(), JSON.stringify({ autoUpdate: item.checked })) },
+      { type: 'separator' }, { role: 'quit' },
     ] },
     { label: t('這部影片'), submenu: [
       { label: t('下載…'), accelerator: 'CmdOrCtrl+S', click: chooseDownload },
@@ -221,7 +231,7 @@ app.whenReady().then(() => {
   ]));
   if (process.env.SMOKE) return require('./smoke')({ app, win, play, run, core, tool });
   win.loadURL(HOME);
-  checkForUpdate();
+  if (autoUpdate()) checkForUpdate(false);
 });
 
 // yt-dlp would carry on by itself after the window is gone.

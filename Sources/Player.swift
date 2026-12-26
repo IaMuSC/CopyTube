@@ -29,6 +29,8 @@ struct PlayerScreen: View {
     @State private var dragStart: Float?
     @State private var vertical: Bool?
     @State private var studying = false
+    @State private var aiSettings = false
+    @AppStorage("aiLive") private var aiLive = false
     @State private var downloading: VideoID?
     @State private var browsing = false
 
@@ -61,6 +63,8 @@ struct PlayerScreen: View {
         }
         .persistentSystemOverlays(controls ? .automatic : .hidden)
         .sheet(isPresented: $browsing) { DownloadsView(closable: true) }
+        .sheet(isPresented: $aiSettings, onDismiss: { model.reloadSubtitles() }) { AISettingsView() }
+        .onChange(of: model.aiError) { _, error in if let error { flash(error) } }
         .sheet(item: $downloading) { DownloadSheet(videoID: $0.id) }
         .fullScreenCover(isPresented: $studying, onDismiss: { model.reloadSubtitles(); Orientation.set(.landscape) }) {
             NavigationStack {
@@ -176,6 +180,11 @@ struct PlayerScreen: View {
                                 flash(model.loadingSubtitles ? String(localized: "字幕讀取中") : String(localized: "這部影片沒有字幕"))
                             }
                         }
+                        Toggle("AI 即時翻譯", systemImage: "sparkles", isOn: Binding(get: { aiLive }, set: { on in
+                            aiLive = on
+                            if on && !AI.ready { aiSettings = true } else { model.reloadSubtitles() }
+                        }))
+                        Button("AI 翻譯設定", systemImage: "gearshape") { aiSettings = true }
                         if media.videoID != nil {
                             Picker("翻譯成", selection: Binding(get: { Captions.language },
                                                             set: { Captions.language = $0; model.reloadSubtitles() })) {
@@ -246,6 +255,7 @@ final class PlayerModel: ObservableObject {
     private let pipEvents = PictureEvents()
     let volumeView = MPVolumeView()
     private let url: URL
+    private let title: String
     private var pip: AVPictureInPictureController?
     private var observer: Any?
     private var lines: [Line] = []
@@ -275,6 +285,26 @@ final class PlayerModel: ObservableObject {
         player.replaceCurrentItem(with: makeItem())
         seek(now)
         if playing { player.play() }
+    }
+
+    /// Replaces YouTube's translation with the AI's, a block ahead of what is being watched.
+    private var translating: Task<Void, Never>?
+    @Published var aiError: String?
+
+    func translateLive() {
+        translating?.cancel()
+        aiError = nil
+        guard UserDefaults.standard.bool(forKey: "aiLive"), AI.ready, !lines.isEmpty else { return }
+        let source = lines, id = videoID ?? url.lastPathComponent
+        translating = Task {
+            do {
+                try await AI.translate(source, id: id, title: title, position: { self.time }) { i, text in
+                    if !Task.isCancelled, i < self.lines.count { self.lines[i].translation = text }
+                }
+            } catch {
+                if !Task.isCancelled { aiError = error.localizedDescription }
+            }
+        }
     }
 
     /// Reads the translated subtitles aloud over a quietened video.
@@ -324,6 +354,7 @@ final class PlayerModel: ObservableObject {
 
     init(media: Media) {
         url = media.url
+        title = media.title
         videoID = media.videoID
         streaming = media.streaming
         player = AVPlayer()
@@ -347,7 +378,11 @@ final class PlayerModel: ObservableObject {
     }
 
     func reloadSubtitles() {
-        guard let videoID else { return lines = Transcript.subtitles(for: url) }
+        translating?.cancel()
+        guard let videoID else {
+            lines = Transcript.subtitles(for: url)
+            return translateLive()
+        }
         loadingSubtitles = true
         lines = []
         spoken = nil
@@ -358,6 +393,7 @@ final class PlayerModel: ObservableObject {
             guard wanted == Captions.language else { return }   // another language was picked meanwhile
             lines = loaded
             loadingSubtitles = false
+            translateLive()
         }
     }
 
@@ -406,6 +442,7 @@ final class PlayerModel: ObservableObject {
     /// This player is being thrown away.
     func stop() {
         pause()
+        translating?.cancel()
         if let observer { player.removeTimeObserver(observer); self.observer = nil }
         pictureStarted = {}           // holds the player screen, which holds this model
         surface.removeFromSuperview() // it may be parked in the window for Picture in Picture

@@ -48,6 +48,36 @@ enum Transcript {
         }
     }
 
+    /// The .srt text of the lines, either the original words or the translation.
+    static func srt(_ lines: [Line], translated: Bool) -> String {
+        func stamp(_ seconds: Double) -> String {
+            let ms = Int((max(seconds, 0) * 1000).rounded())
+            return String(format: "%02d:%02d:%02d,%03d", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000)
+        }
+        return lines.compactMap { line in (translated ? line.translation : line.text).map { (line, $0) } }
+            .enumerated().map { n, item in
+                "\(n + 1)\n\(stamp(item.0.start)) --> \(stamp(item.0.end))\n\(item.1)\n"
+            }.joined(separator: "\n")
+    }
+
+    /// Writes "name.srt" and, when there is a translation, "name.<language>.srt" next to the media.
+    static func export(_ lines: [Line], for media: URL) {
+        let base = media.deletingPathExtension()
+        try? srt(lines, translated: false).write(to: base.appendingPathExtension("srt"), atomically: true, encoding: .utf8)
+        if lines.contains(where: { $0.translation != nil }) {
+            try? srt(lines, translated: true).write(
+                to: base.appendingPathExtension(Captions.language + ".srt"), atomically: true, encoding: .utf8)
+        }
+    }
+
+    /// The subtitle files belonging to a media file.
+    static func files(for media: URL) -> [URL] {
+        let base = media.deletingPathExtension()
+        return ([base.appendingPathExtension("srt")]
+            + Captions.languages.map { base.appendingPathExtension($0.code + ".srt") })
+            .filter { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
     /// Speech to text, on this device.
     static func make(from media: URL, language: String) async throws -> [Line] {
         guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: language))
