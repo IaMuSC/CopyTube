@@ -25,6 +25,7 @@ struct RootView: View {
         .tint(Theme.orange)
         .fontDesign(.rounded)
         .modifier(UpdateCheck())
+        .modifier(SignatureWarning())
     }
 }
 

@@ -4257,6 +4257,50 @@
      }
     }
    }
+  },
+  "CopyTube 簽章快到期" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "CopyTube signature is about to expire"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "CopyTubeの署名がまもなく期限切れ"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "CopyTube 서명이 곧 만료됩니다"
+     }
+    }
+   }
+  },
+  "剩不到 1 天。讓手機和 Mac 連上同一個網路，才能繼續使用。" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Less than a day left. Put the phone on the same network as your Mac to keep using it."
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "残り1日未満です。iPhoneをMacと同じネットワークに接続すると引き続き使えます。"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "하루도 남지 않았습니다. 계속 쓰려면 iPhone을 Mac과 같은 네트워크에 연결하세요."
+     }
+    }
+   }
   }
  },
  "version" : "1.0"

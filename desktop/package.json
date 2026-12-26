@@ -1,7 +1,7 @@
 {
   "name": "copytube",
   "productName": "CopyTube",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Personal YouTube wrapper",
   "author": "CopyTube",
   "main": "main.js",

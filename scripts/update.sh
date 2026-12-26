@@ -19,7 +19,11 @@ fi
 # The background copy follows GitHub; the working copy is left alone.
 [[ $PWD == $HOME/Developer/* ]] && git pull --ff-only -q 2>/dev/null
 if ! xcrun devicectl device info details --device $DEVICE --timeout 30 >/dev/null 2>&1; then
-  log "iPhone not reachable; will try again later"; exit 0
+  log "iPhone not reachable; will try again later"
+  if (( expires > 0 && expires - $(date +%s) < 86400 )); then
+    osascript -e 'display notification "簽章剩不到 1 天或已到期，請讓 iPhone 連上同一個網路" with title "CopyTube"' 2>/dev/null
+  fi
+  exit 0
 fi
 
 # Xcode reuses a signing profile until it expires. Set aside ours so a fresh 7 days is issued.
