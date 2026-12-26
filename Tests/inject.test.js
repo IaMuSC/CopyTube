@@ -39,4 +39,12 @@ const hit = (selector, text) => listeners.click.forEach((f) => f({ preventDefaul
   target: { closest: (s) => (s.includes(selector) ? { textContent: text } : null) } }));
 hit('.ytp-fullscreen-button', ''); hit('.ytp-menuitem', '畫質 360p'); hit('.ytp-menuitem', '播放速度'); hit('.other', '');
 assert.strictEqual(asked, 3);   // the full-screen button goes to the app, other taps don't
+// A dubbed video is switched back to its original sound once, then left alone.
+const track = (id) => ({ getLanguageInfo: () => ({ id }) });
+const chosen = [];
+document.getElementById = (id) => (id === 'movie_player'
+  ? { getAvailableAudioTracks: () => [track('en-US.10'), track('zh-Hant.4')], setAudioTrack: (t) => chosen.push(t.getLanguageInfo().id) } : null);
+global.location = { pathname: '/watch', search: '?v=abc' };
+tick(); tick();
+assert.deepStrictEqual(chosen, ['zh-Hant.4']);
 console.log('PASS');

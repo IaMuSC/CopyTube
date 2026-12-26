@@ -63,7 +63,23 @@
     }
   }
 
+  // YouTube may start a machine-dubbed track in the viewer's language: go back to the original,
+  // once per video, so a track picked by hand afterwards stays.
+  let soundChecked;
+  const originalSound = () => {
+    const id = new URLSearchParams(location.search).get('v');
+    if (!id || id === soundChecked) return;
+    const player = document.getElementById('movie_player');
+    const tracks = player?.getAvailableAudioTracks?.() ?? [];
+    // YouTube numbers the original track 4, e.g. "zh-Hant.4".
+    const original = tracks.length > 1 && tracks.find((track) => String(track.getLanguageInfo?.().id).endsWith('.4'));
+    if (!original) return;
+    player.setAudioTrack(original);
+    soundChecked = id;
+  };
+
   setInterval(() => {
+    originalSound();
     // Show new videos from subscriptions instead of the recommended home feed.
     // Only when signed in: signed out, that page is blank.
     if (window.mytubeSubsHome && window.ytcfg?.get('LOGGED_IN') === true && ['m.youtube.com', 'www.youtube.com'].includes(location.hostname) && location.pathname === '/') {

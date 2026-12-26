@@ -1,0 +1,22 @@
+<resources>
+    <string name="categories">Categories</string>
+    <string name="back">Back</string>
+    <string name="support">Support</string>
+    <string name="premium">Support YouTube Premium</string>
+    <string name="charity">Charity: Genesis Foundation</string>
+    <string name="shared">Shared for learning</string>
+    <string name="new_version">New version</string>
+    <string name="view">View</string>
+    <string name="later">Later</string>
+    <string-array name="searches">
+        <item>Doraemon</item>
+        <item>Pokémon</item>
+        <item>Beyblade</item>
+        <item>Dandadan</item>
+        <item>Learn Chinese</item>
+        <item>Learn Japanese</item>
+        <item>Learn English</item>
+        <item>Learn Korean</item>
+        <item>News</item>
+    </string-array>
+</resources>

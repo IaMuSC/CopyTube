@@ -23,7 +23,7 @@ final class NowPlaying: ObservableObject {
     func play(_ new: Media) {
         Browser.music.web.pauseAllMediaPlayback()
         // The same video again: carry on where it was.
-        if let media, media.url == new.url || (new.videoID != nil && media.videoID == new.videoID) {
+        if let media, !media.expired, media.url == new.url || (new.videoID != nil && media.videoID == new.videoID) {
             model?.play()
             return
         }
@@ -31,6 +31,17 @@ final class NowPlaying: ObservableObject {
         media = new
         model = PlayerModel(media: new)
         model?.play()
+    }
+
+    /// Replaces an address that has run out, and carries on from the same place.
+    func renew() {
+        guard let old = media, let model, let id = old.videoID else { return }
+        let seconds = model.time
+        Task {
+            guard let new = try? await Downloader.stream(videoID: id), !new.expired, self.model === model else { return }
+            play(new)
+            self.model?.seek(seconds)
+        }
     }
 
     /// Set when the player is left for the video's own page: that page carries on from here.

@@ -1,0 +1,22 @@
+<resources>
+    <string name="categories">分類</string>
+    <string name="back">返回</string>
+    <string name="support">支持</string>
+    <string name="premium">支持購買 YouTube Premium</string>
+    <string name="charity">公益捐款：創世基金會</string>
+    <string name="shared">分享學習用</string>
+    <string name="new_version">有新版本</string>
+    <string name="view">查看</string>
+    <string name="later">稍後</string>
+    <string-array name="searches">
+        <item>哆啦A夢</item>
+        <item>寶可夢</item>
+        <item>戰鬥陀螺</item>
+        <item>膽大黨</item>
+        <item>中文學習</item>
+        <item>日文學習</item>
+        <item>英文學習</item>
+        <item>韓文學習</item>
+        <item>新聞</item>
+    </string-array>
+</resources>

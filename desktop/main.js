@@ -4,9 +4,10 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const core = require('./core');
+const i18n = require('./i18n');
 
 const HOME = 'https://www.youtube.com';
-const categories = ['哆啦A夢', '寶可夢', '戰鬥陀螺', '膽大黨', '中文學習', '日文學習', '英文學習', '韓文學習', '新聞'];
+const t = (text) => i18n.translate(app.getLocale(), text);
 const MEDIA = /\.(mp4|m4a|webm|mp3|mov)$/i;
 // The window shows pages from the internet, so it stays sandboxed.
 const preferences = { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false };
@@ -56,7 +57,7 @@ function startNext() {
 
 async function download(job) {
   job.state = 'running';
-  job.status = '準備中';
+  job.status = t('準備中');
   report();
   const folder = downloads();
   fs.mkdirSync(folder, { recursive: true });
@@ -68,12 +69,16 @@ async function download(job) {
       if (percent) { job.status = `${percent[1]}%`; report(); }
     }, remember);
     // Subtitles are a bonus: a video without them is still a finished download.
-    if (!job.cancelled) await run(core.subtitleArgs(common), undefined, remember).catch(() => {});
+    // YouTube's translation often fails the first time, so try up to three times.
+    for (let attempt = 1; attempt <= 3 && !job.cancelled; attempt++) {
+      try { await run(core.subtitleArgs(common), undefined, remember); break; }
+      catch { await new Promise((resolve) => setTimeout(resolve, attempt * 3000)); }
+    }
     job.state = 'done';
-    job.status = '完成';
+    job.status = t('完成');
   } catch (error) {
     job.state = 'failed';
-    job.status = `失敗：${error.message.split('\n').filter(Boolean).pop()}`;
+    job.status = `${t('失敗：')}${error.message.split('\n').filter(Boolean).pop()}`;
   }
   report();
   startNext();
@@ -103,26 +108,26 @@ function play(file) {
 
 async function chooseFile() {
   const picked = await dialog.showOpenDialog(win, { properties: ['openFile'],
-    filters: [{ name: '影音', extensions: ['mp4', 'm4a', 'webm', 'mp3', 'mov'] }] });
+    filters: [{ name: t('影音'), extensions: ['mp4', 'm4a', 'webm', 'mp3', 'mov'] }] });
   if (!picked.canceled) await play(picked.filePaths[0]);
 }
 
 function addFavorite() {
   const url = win.webContents.getURL();
-  if (!core.videoID(url)) return message('請先打開一部影片');
+  if (!core.videoID(url)) return message(t('請先打開一部影片'));
   const title = win.webContents.getTitle().replace(/ - YouTube.*$/, '');
   // A second time takes it out again.
   const others = favorites().filter((item) => core.videoID(item.url) !== core.videoID(url));
   const removing = others.length < favorites().length;
   saveFavorites(removing ? others : [{ url, title }, ...others]);
-  return message(removing ? '已從最愛移除' : '已加入最愛');
+  return message(removing ? t('已從最愛移除') : t('已加入最愛'));
 }
 
 function chooseDownload() {
   const url = win.webContents.getURL();
   if (!core.videoID(url)) return page('library.html');
   pageBeforeDownload = { id: core.videoID(url), title: win.webContents.getTitle().replace(/ - YouTube.*$/, '') };
-  const sheet = new BrowserWindow({ parent: win, modal: true, width: 620, height: 130, title: '下載', webPreferences: preferences });
+  const sheet = new BrowserWindow({ parent: win, modal: true, width: 620, height: 130, title: t('下載'), webPreferences: preferences });
   sheet.setMenu(null);
   sheet.loadFile(path.join(__dirname, 'download.html'));
 }
@@ -135,6 +140,8 @@ function handle(name, action) {
   });
 }
 // The sandboxed preload cannot read files itself.
+// The app's own pages translate themselves.
+ipcMain.on('strings', (event) => { event.returnValue = Object.fromEntries(Object.keys(i18n.table).map((key) => [key, t(key)])); });
 ipcMain.on('page-script', (event) => { event.returnValue = fs.readFileSync(path.join(__dirname, 'inject.js'), 'utf8'); });
 const inFolder = (name) => path.join(downloads(), path.basename(name));
 handle('library', () => ({
@@ -142,7 +149,7 @@ handle('library', () => ({
   favorites: favorites(),
 }));
 handle('jobs', () => listed());
-handle('retry', (key) => { const job = jobs.find((item) => item.key === key); if (job?.state === 'failed') { Object.assign(job, { state: 'waiting', status: '候選中' }); report(); startNext(); } });
+handle('retry', (key) => { const job = jobs.find((item) => item.key === key); if (job?.state === 'failed') { Object.assign(job, { state: 'waiting', status: t('候選中') }); report(); startNext(); } });
 handle('cancel', (key) => {
   const index = jobs.findIndex((item) => item.key === key);
   if (index < 0) return;
@@ -165,10 +172,10 @@ handle('folder', () => { fs.mkdirSync(downloads(), { recursive: true }); return 
 handle('download', async (options) => {
   const { id, title } = pageBeforeDownload;
   if (has(id)) {
-    const { response } = await dialog.showMessageBox(win, { message: '這部影片已經下載過或正在下載', buttons: ['取消', '仍要下載'], cancelId: 0 });
+    const { response } = await dialog.showMessageBox(win, { message: t('這部影片已經下載過或正在下載'), buttons: [t('取消'), t('仍要下載')], cancelId: 0 });
     if (response === 0) return;
   }
-  const job = { key: Date.now(), id, title, state: 'waiting', status: '候選中',
+  const job = { key: Date.now(), id, title, state: 'waiting', status: t('候選中'),
     options: { height: Number(options.height), audioKbps: Number(options.audioKbps), channels: Number(options.channels) } };
   jobs.push(job);
   startNext();
@@ -181,7 +188,7 @@ async function checkForUpdate() {
     const release = await reply.json();
     if (!reply.ok || !core.isNewer(release.tag_name, app.getVersion())) return;
     const { response } = await dialog.showMessageBox(win,
-      { message: `有新版本 ${release.tag_name}`, buttons: ['查看', '稍後'], cancelId: 1 });
+      { message: `${t('有新版本')} ${release.tag_name}`, buttons: [t('查看'), t('稍後')], cancelId: 1 });
     if (response === 0) await shell.openExternal(release.html_url);
   } catch { /* offline: ask again next time */ }
 }
@@ -193,22 +200,22 @@ app.whenReady().then(() => {
     { label: 'CopyTube', submenu: [
       { label: 'YouTube', accelerator: 'CmdOrCtrl+1', click: go(HOME) },
       { label: 'YouTube Music', accelerator: 'CmdOrCtrl+2', click: go('https://music.youtube.com') },
-      { label: '上一頁', accelerator: 'Alt+Left', click: () => win.webContents.navigationHistory.goBack() },
+      { label: t('上一頁'), accelerator: 'Alt+Left', click: () => win.webContents.navigationHistory.goBack() },
       { role: 'reload' }, { role: 'togglefullscreen' }, { role: 'quit' },
     ] },
-    { label: '這部影片', submenu: [
-      { label: '下載…', accelerator: 'CmdOrCtrl+S', click: chooseDownload },
-      { label: '加入／移除最愛', accelerator: 'CmdOrCtrl+D', click: addFavorite },
+    { label: t('這部影片'), submenu: [
+      { label: t('下載…'), accelerator: 'CmdOrCtrl+S', click: chooseDownload },
+      { label: t('加入／移除最愛'), accelerator: 'CmdOrCtrl+D', click: addFavorite },
     ] },
-    { label: '媒體庫', submenu: [
-      { label: '下載與最愛', accelerator: 'CmdOrCtrl+L', click: () => page('library.html') },
-      { label: '開啟影音檔案…', accelerator: 'CmdOrCtrl+O', click: chooseFile },
+    { label: t('媒體庫'), submenu: [
+      { label: t('下載與最愛'), accelerator: 'CmdOrCtrl+L', click: () => page('library.html') },
+      { label: t('開啟影音檔案…'), accelerator: 'CmdOrCtrl+O', click: chooseFile },
     ] },
-    { label: '分類', submenu: categories.map((name) =>
+    { label: t('分類'), submenu: i18n.categories(app.getLocale()).map((name) =>
       ({ label: name, click: go(`${HOME}/results?search_query=${encodeURIComponent(name)}`) })) },
-    { label: '支持', submenu: [
-      { label: '分享學習用，請支持購買 YouTube Premium', click: () => shell.openExternal('https://www.youtube.com/premium') },
-      { label: '公益捐款：創世基金會', click: () => shell.openExternal('https://www.genesis.org.tw/') },
+    { label: t('支持'), submenu: [
+      { label: t('分享學習用，請支持購買 YouTube Premium'), click: () => shell.openExternal('https://www.youtube.com/premium') },
+      { label: t('公益捐款：創世基金會'), click: () => shell.openExternal('https://www.genesis.org.tw/') },
     ] },
     { role: 'editMenu' },
   ]));

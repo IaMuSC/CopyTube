@@ -1,0 +1,22 @@
+<resources>
+    <string name="categories">カテゴリ</string>
+    <string name="back">戻る</string>
+    <string name="support">応援</string>
+    <string name="premium">YouTube Premiumで応援</string>
+    <string name="charity">寄付：創世基金会</string>
+    <string name="shared">学習用</string>
+    <string name="new_version">新しいバージョン</string>
+    <string name="view">表示</string>
+    <string name="later">後で</string>
+    <string-array name="searches">
+        <item>ドラえもん</item>
+        <item>ポケモン</item>
+        <item>ベイブレード</item>
+        <item>ダンダダン</item>
+        <item>中国語学習</item>
+        <item>日本語学習</item>
+        <item>英語学習</item>
+        <item>韓国語学習</item>
+        <item>ニュース</item>
+    </string-array>
+</resources>

@@ -9,6 +9,7 @@
 ## When it helps
 
 - No signal on the commute: keep a video on your device and watch it again any time.
+- Hard to follow: have the translation read aloud (Chinese, English, Japanese or Korean), or switch audio track where a video has several (original by default). (iPhone / Mac)
 - Listening practice: A-B repeat and 0.5–5× speed, sentence by sentence.
 - Unknown words: tap a word in the subtitles for its forms and examples (bring your own Gemini key).
 - Stay with the lesson: no ad interruptions.
@@ -25,7 +26,7 @@
 | Viewing without ad interruptions | ✅ | ✅ | ✅ |
 | Categories and favourites | ✅ | ✅ | Categories only |
 
-Used on iPhone and Mac. The Windows version has only passed automated builds. Android is untested on a real device. The Android and Windows interfaces are in Traditional Chinese.
+Used on iPhone and Mac. The Windows version has only passed automated builds. Android is untested on a real device.
 
 ## Install on iPhone (a Mac is recommended)
 
@@ -58,7 +59,7 @@ A free Apple ID signature lasts **7 days**; connect the phone and press ▶ agai
 
 ## Windows / Android
 
-Fork this project, run the `windows` or `android` workflow from the Actions tab and download the result. Without a Mac, run `ios-ipa` and install the file on an iPhone with [AltStore](https://altstore.io).
+Download from [Releases](https://github.com/IaMuSC/CopyTube/releases/latest): the `.exe` for Windows, `CopyTube.apk` for Android. Neither has a store signature, so the system will warn you; on Android remove the old version before updating. To install on iPhone without a Mac, fork this project, run `ios-ipa` and use [AltStore](https://altstore.io).
 
 ## New version notice
 

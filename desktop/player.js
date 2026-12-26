@@ -1,11 +1,12 @@
 const $ = (id) => document.getElementById(id);
+const t = (text) => copytube.t(text);
 const video = $('video');
 let lines = [], loop = [], current = -1, timer;
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const flash = (text) => { $('hint').textContent = text; clearTimeout(timer); timer = setTimeout(() => $('hint').textContent = '', 800); };
 const toggle = () => (video.paused ? video.play() : video.pause());
-const skip = (s) => { video.currentTime += s; flash(s > 0 ? '快進 10 秒' : '後退 10 秒'); };
+const skip = (s) => { video.currentTime += s; flash(s > 0 ? t('快進 10 秒') : t('後退 10 秒')); };
 
 for (const speed of [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4, 5]) $('speed').add(new Option(`${speed}x`, speed, speed === 1, speed === 1));
 $('speed').onchange = () => { video.playbackRate = Number($('speed').value); };
@@ -42,7 +43,7 @@ video.ontimeupdate = () => {
     current = index;
   }
 };
-video.onplay = video.onpause = () => { $('play').textContent = video.paused ? '播放' : '暫停'; };
+video.onplay = video.onpause = () => { $('play').textContent = video.paused ? t('播放') : t('暫停'); };
 
 $('seek').oninput = () => { video.currentTime = Number($('seek').value); };
 $('play').onclick = toggle;
@@ -69,7 +70,7 @@ stage.onpointerdown = (down) => {
     if (Math.abs(moved) < 15) return;
     const value = Math.min(Math.max(start + moved / stage.clientHeight * 1.3, right ? 0 : 0.2), 1);
     if (right) video.volume = value; else { video.dataset.light = value; video.style.filter = `brightness(${value})`; }
-    flash(`${right ? '音量' : '亮度'} ${Math.round(value * 100)}%`);
+    flash(`${right ? t('音量') : t('亮度')} ${Math.round(value * 100)}%`);
   };
   stage.setPointerCapture(down.pointerId);
 };

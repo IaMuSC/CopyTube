@@ -8,6 +8,19 @@ enum Captions {
         let kind: String?          // "asr": made by speech recognition
     }
 
+    static let languages = [(code: "zh-Hant", name: "繁體中文"), (code: "en", name: "English"),
+                            (code: "ja", name: "日本語"), (code: "ko", name: "한국어")]
+
+    /// What subtitles are translated into: the picked language, else the device's.
+    static var language: String {
+        get {
+            if let picked = UserDefaults.standard.string(forKey: "subtitleLanguage") { return picked }
+            let device = Locale.current.language.languageCode?.identifier ?? "zh"
+            return device == "zh" ? "zh-Hant" : device
+        }
+        set { UserDefaults.standard.set(newValue, forKey: "subtitleLanguage") }
+    }
+
     static func load(videoID: String) async -> [Line] {
         guard let tracks = try? await tracks(videoID), !tracks.isEmpty else { return [] }
         // The spoken language is the recognised one; prefer a hand-written track in it.
@@ -16,11 +29,16 @@ enum Captions {
             ?? tracks.first { $0.kind == "asr" } ?? tracks[0]
         guard let lines = try? await lines(original.baseUrl) else { return [] }
 
-        let reader = Locale.current.language.languageCode?.identifier ?? "zh"
-        let target = reader == "zh" ? "zh-Hant" : reader
-        guard !original.languageCode.hasPrefix(reader),
-              let translated = try? await self.lines(original.baseUrl + "&tlang=" + target) else { return lines }
-        return paired(lines, with: translated)
+        let target = language
+        guard !original.languageCode.hasPrefix(target.prefix(2)) else { return lines }
+        // YouTube's translation often fails the first time, so try up to three times.
+        for attempt in 1...3 {
+            if let translated = try? await self.lines(original.baseUrl + "&tlang=" + target), !translated.isEmpty {
+                return paired(lines, with: translated)
+            }
+            if attempt < 3 { try? await Task.sleep(for: .seconds(attempt)) }
+        }
+        return lines
     }
 
     private static func tracks(_ videoID: String) async throws -> [Track] {

@@ -245,8 +245,8 @@ struct BrowserView: View {
                 "return document.querySelector('video')?.currentTime ?? 0", contentWorld: .page) as? Double) ?? 0
             await web.setAllMediaPlaybackSuspended(true)
             do {
-                let media = NowPlaying.shared.media?.videoID == id
-                    ? NowPlaying.shared.media! : try await Downloader.stream(videoID: id)
+                let playing = NowPlaying.shared.media.flatMap { $0.videoID == id && !$0.expired ? $0 : nil }
+                let media = if let playing { playing } else { try await Downloader.stream(videoID: id) }
                 guard lastVideo == id else {   // moved on while loading
                     // If another video is loading, the spinner and the suspension are its business.
                     if lastVideo == nil {

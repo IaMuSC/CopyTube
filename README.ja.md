@@ -9,6 +9,7 @@
 ## こんなときに
 
 - 通勤中に電波がない：動画を端末に保存して、何度でも見直せます。
+- 聞き取れない動画：訳文を読み上げて吹き替え代わりに（中・英・日・韓）。複数の音声がある動画は切り替え可能（初期値は原音）。（iPhone / Mac）
 - リスニング練習：A-Bリピートと0.5〜5倍速で、一文ずつ。
 - 知らない単語：字幕の単語をタップすると活用と例文が出ます（Geminiキーは各自で用意）。
 - 学習に集中：広告に邪魔されません。
@@ -25,7 +26,7 @@
 | 広告に邪魔されない視聴 | ✅ | ✅ | ✅ |
 | カテゴリとお気に入り | ✅ | ✅ | カテゴリのみ |
 
-iPhoneとMacは実際に使用。Windows版は自動ビルドの通過のみ、Android版は実機未確認です。AndroidとWindowsの画面は繁体字中国語です。
+iPhoneとMacは実際に使用。Windows版は自動ビルドの通過のみ、Android版は実機未確認です。
 
 ## iPhoneへのインストール（Mac推奨）
 
@@ -58,7 +59,7 @@ iPhoneとMacは実際に使用。Windows版は自動ビルドの通過のみ、A
 
 ## Windows / Android
 
-このプロジェクトをForkし、Actionsタブで `windows` か `android` を実行して成果物をダウンロードします。Macがない場合は `ios-ipa` を実行し、[AltStore](https://altstore.io) でiPhoneに入れられます。
+[Releases](https://github.com/IaMuSC/CopyTube/releases/latest) からダウンロード：Windowsは `.exe`、Androidは `CopyTube.apk`。ストア署名がないため警告が出ます。Androidは更新前に旧版を削除してください。MacなしでiPhoneに入れるには、Forkして `ios-ipa` を実行し、[AltStore](https://altstore.io) を使います。
 
 ## 新バージョンの通知
 

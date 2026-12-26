@@ -1,4 +1,5 @@
 const $ = (id) => document.getElementById(id);
+const t = (text) => copytube.t(text);
 function row(title, actions) {
   const li = document.createElement('li');
   const span = document.createElement('span');
@@ -14,9 +15,9 @@ function row(title, actions) {
 let finished = 0;
 function showJobs(jobs) {
   $('jobs').replaceChildren(...jobs.map((job) => {
-    const cancel = ['取消', () => copytube.call('cancel', job.key)];
+    const cancel = [t('取消'), () => copytube.call('cancel', job.key)];
     const actions = ['running', 'waiting'].includes(job.state) ? [cancel]
-      : job.state === 'failed' ? [['重試', () => copytube.call('retry', job.key)], ['移除', cancel[1]]] : [['移除', cancel[1]]];
+      : job.state === 'failed' ? [[t('重試'), () => copytube.call('retry', job.key)], [t('移除'), cancel[1]]] : [[t('移除'), cancel[1]]];
     const item = row(`${job.title}　${job.status}`, actions);
     const percent = parseFloat(job.status);
     if (job.state === 'running' && !Number.isNaN(percent)) {
@@ -35,11 +36,11 @@ function showJobs(jobs) {
 async function refresh() {
   const { files, favorites } = await copytube.call('library');
   $('files').replaceChildren(...files.map((name) => row(name, [
-    ['播放', () => copytube.call('play', name)],
-    ['刪除', async () => { if (confirm(`把「${name}」移到資源回收筒？`)) { await copytube.call('trash', name); refresh(); } }]])));
+    [t('播放'), () => copytube.call('play', name)],
+    [t('刪除'), async () => { if (confirm(`${name}\n${t('移到資源回收筒？')}`)) { await copytube.call('trash', name); refresh(); } }]])));
   $('favorites').replaceChildren(...favorites.map((item) => row(item.title, [
-    ['觀看', () => copytube.call('watch', item.url)],
-    ['移除', async () => { await copytube.call('unfavorite', item.url); refresh(); }]])));
+    [t('觀看'), () => copytube.call('watch', item.url)],
+    [t('移除'), async () => { await copytube.call('unfavorite', item.url); refresh(); }]])));
 }
 document.querySelector('[data-go]').onclick = () => copytube.call('youtube');
 $('open').onclick = () => copytube.call('choose');

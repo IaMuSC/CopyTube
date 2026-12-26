@@ -9,6 +9,7 @@
 ## 使用情境
 
 - 通勤時沒有網路：先把影片存到裝置，隨時重複觀看。
+- 聽不懂的影片：把譯文朗讀出來當配音，可選繁中、英、日、韓；有多音軌的影片可切換音軌（預設原音）。（iPhone / Mac）
 - 練聽力：A-B 段落重播、0.5–5 倍速，一句一句跟讀。
 - 看不懂的字：直接點字幕裡的單字，看詞性變化和例句（需自備 Gemini 金鑰）。
 - 專心上課：不會有廣告的干擾。
@@ -58,7 +59,7 @@ iPhone 與 Mac 有實際使用；Windows 只通過自動建置；Android 未在�
 
 ## Windows / Android
 
-Fork 本專案，到 Actions 分頁手動執行 `windows` 或 `android`，完成後下載產出檔。沒有 Mac 的話，也可以執行 `ios-ipa`，再用 [AltStore](https://altstore.io) 裝到 iPhone。
+到 [Releases](https://github.com/IaMuSC/CopyTube/releases/latest) 下載：Windows 用 `.exe`，Android 用 `CopyTube.apk`。兩者都沒有商店簽章，系統會跳出警告；Android 更新前要先移除舊版。沒有 Mac 又要裝 iPhone：Fork 本專案，執行 `ios-ipa`，再用 [AltStore](https://altstore.io) 安裝。
 
 ## 新版本提醒
 

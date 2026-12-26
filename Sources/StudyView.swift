@@ -13,6 +13,7 @@ struct StudyView: View {
     @State private var error: String?
     @State private var translation: TranslationSession.Configuration?
     @State private var word: Word?
+    @State private var failures = 0
     @AppStorage("studyLanguage") private var language = "en-US"
 
     init(url: URL) {
@@ -30,6 +31,8 @@ struct StudyView: View {
         .onAppear {
             Browser.music.web.pauseAllMediaPlayback()
             lines = Transcript.load(for: url)
+            failures = 0
+            if lines.contains(where: { $0.translation == nil }) { translate() }   // failed last time
             observer = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 0.3, preferredTimescale: 600), queue: .main) { time = $0.seconds }
             player.play()
@@ -50,7 +53,15 @@ struct StudyView: View {
                     }
                 }
                 Transcript.save(lines, for: url)
-            } catch { self.error = String(localized: "翻譯失敗：\(error.localizedDescription)") }
+                self.error = nil
+            } catch {
+                self.error = String(localized: "翻譯失敗：\(error.localizedDescription)")
+                failures += 1
+                if failures < 3 {
+                    try? await Task.sleep(for: .seconds(2))
+                    translation?.invalidate()     // runs this task again
+                }
+            }
         }
         .sheet(item: $word) { WordView(word: $0) }
     }
@@ -106,6 +117,13 @@ struct StudyView: View {
         }
     }
 
+    /// Into the iPhone's language; nothing to do if the video already uses it.
+    private func translate() {
+        let source = Locale.Language(identifier: language), target = Locale.current.language
+        guard source.languageCode != target.languageCode else { return }
+        if translation == nil { translation = .init(source: source, target: target) } else { translation?.invalidate() }
+    }
+
     private func make() {
         busy = true
         error = nil
@@ -114,11 +132,8 @@ struct StudyView: View {
                 lines = try await Transcript.make(from: url, language: language)
                 if lines.isEmpty { error = String(localized: "沒有辨識到語音") }
                 Transcript.save(lines, for: url)
-                // Translate into the iPhone's language; nothing to do if the video already uses it.
-                let target = Locale.current.language
-                if target.languageCode != Locale.Language(identifier: language).languageCode {
-                    translation = .init(source: Locale.Language(identifier: language), target: target)
-                }
+                failures = 0
+                translate()
             } catch { self.error = String(localized: "辨識失敗：\(error.localizedDescription)") }
             busy = false
         }

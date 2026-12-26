@@ -9,6 +9,7 @@
 ## 이럴 때 좋아요
 
 - 출퇴근길에 인터넷이 없을 때: 영상을 기기에 저장해 두고 반복해서 봅니다.
+- 알아듣기 어려운 영상: 번역문을 소리 내어 읽어 더빙처럼 듣습니다(중·영·일·한). 음성이 여러 개인 영상은 바꿀 수 있습니다(기본은 원음). (iPhone / Mac)
 - 듣기 연습: A-B 구간 반복과 0.5–5배속으로 한 문장씩.
 - 모르는 단어: 자막의 단어를 탭하면 활용과 예문이 나옵니다(Gemini 키는 직접 준비).
 - 수업에 집중: 광고의 방해가 없습니다.
@@ -25,7 +26,7 @@
 | 광고 방해 없는 시청 | ✅ | ✅ | ✅ |
 | 분류와 즐겨찾기 | ✅ | ✅ | 분류만 |
 
-iPhone과 Mac은 실제로 사용 중입니다. Windows 버전은 자동 빌드만 통과했고, Android는 실기기에서 확인하지 않았습니다. Android와 Windows 화면은 번체 중국어입니다.
+iPhone과 Mac은 실제로 사용 중입니다. Windows 버전은 자동 빌드만 통과했고, Android는 실기기에서 확인하지 않았습니다.
 
 ## iPhone 설치(Mac 권장)
 
@@ -58,7 +59,7 @@ iPhone과 Mac은 실제로 사용 중입니다. Windows 버전은 자동 빌드�
 
 ## Windows / Android
 
-이 프로젝트를 Fork한 뒤 Actions 탭에서 `windows` 또는 `android`를 실행해 결과물을 내려받습니다. Mac이 없다면 `ios-ipa`를 실행해 [AltStore](https://altstore.io)로 iPhone에 설치할 수 있습니다.
+[Releases](https://github.com/IaMuSC/CopyTube/releases/latest)에서 내려받으세요: Windows는 `.exe`, Android는 `CopyTube.apk`. 스토어 서명이 없어 경고가 뜹니다. Android는 업데이트 전에 이전 버전을 삭제하세요. Mac 없이 iPhone에 설치하려면 Fork한 뒤 `ios-ipa`를 실행하고 [AltStore](https://altstore.io)를 사용합니다.
 
 ## 새 버전 알림
 

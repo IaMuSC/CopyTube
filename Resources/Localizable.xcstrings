@@ -3406,6 +3406,204 @@
      }
     }
    }
+  },
+  "音軌" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Audio track"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "音声トラック"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "오디오 트랙"
+     }
+    }
+   }
+  },
+  "%@（原音）" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@ (original)"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@（オリジナル）"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@ (원음)"
+     }
+    }
+   }
+  },
+  "%@（配音）" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@ (dubbed)"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@（吹き替え）"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "%@ (더빙)"
+     }
+    }
+   }
+  },
+  "隱藏字幕" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Hide subtitles"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を隠す"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 숨기기"
+     }
+    }
+   }
+  },
+  "顯示字幕" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Show subtitles"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕を表示"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막 보기"
+     }
+    }
+   }
+  },
+  "翻譯成" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Translate into"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "翻訳先"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "번역 언어"
+     }
+    }
+   }
+  },
+  "朗讀配音" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Read translation aloud"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "訳文を読み上げる"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "번역 읽어 주기"
+     }
+    }
+   }
+  },
+  "沒有譯文可以朗讀" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "No translation to read aloud"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "読み上げる訳文がありません"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "읽어 줄 번역이 없습니다"
+     }
+    }
+   }
+  },
+  "字幕" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Subtitles"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "字幕"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "자막"
+     }
+    }
+   }
   }
  },
  "version" : "1.0"

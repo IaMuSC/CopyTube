@@ -18,12 +18,16 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
 import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 
 /** A web view of YouTube with the same page script as the iPhone app. */
 public class MainActivity extends Activity {
@@ -41,12 +45,18 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         CookieManager.getInstance().setAcceptCookie(true);
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageStarted(WebView view, String url, Bitmap icon) {
-                view.evaluateJavascript(script, null);
-            }
-        });
+        // Runs before the page's own scripts on every load. Older WebViews only get the second-best way.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(web, script, Set.of("https://*.youtube.com"));
+            web.setWebViewClient(new WebViewClient());
+        } else {
+            web.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap icon) {
+                    view.evaluateJavascript(script, null);
+                }
+            });
+        }
         // Lets the video fill the screen.
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -67,9 +77,9 @@ public class MainActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         addButton(bar, "YouTube", () -> web.loadUrl(YOUTUBE));
         addButton(bar, "Music", () -> web.loadUrl("https://music.youtube.com"));
-        addButton(bar, "分類", this::chooseCategory);
-        addButton(bar, "返回", () -> web.goBack());
-        addButton(bar, "支持", this::chooseSupport);
+        addButton(bar, getString(R.string.categories), this::chooseCategory);
+        addButton(bar, getString(R.string.back), () -> web.goBack());
+        addButton(bar, getString(R.string.support), this::chooseSupport);
 
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -96,9 +106,9 @@ public class MainActivity extends Activity {
             Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(release.getString("html_url")));
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;   // closed while checking
-                new AlertDialog.Builder(this).setMessage("有新版本 " + tag)
-                        .setPositiveButton("查看", (dialog, i) -> startActivity(view))
-                        .setNegativeButton("稍後", null).show();
+                new AlertDialog.Builder(this).setMessage(getString(R.string.new_version) + " " + tag)
+                        .setPositiveButton(R.string.view, (dialog, i) -> startActivity(view))
+                        .setNegativeButton(R.string.later, null).show();
             });
         } catch (Exception ignored) {
             // Offline or no release yet: ask again next time.
@@ -122,14 +132,14 @@ public class MainActivity extends Activity {
     }
 
     private void chooseSupport() {
-        String[] names = {"支持購買 YouTube Premium", "公益捐款：創世基金會"};
+        String[] names = {getString(R.string.premium), getString(R.string.charity)};
         String[] links = {"https://www.youtube.com/premium", "https://www.genesis.org.tw/"};
-        new AlertDialog.Builder(this).setTitle("分享學習用").setItems(names, (dialog, i) ->
+        new AlertDialog.Builder(this).setTitle(R.string.shared).setItems(names, (dialog, i) ->
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(links[i])))).show();
     }
 
     private void chooseCategory() {
-        String[] names = {"哆啦A夢", "寶可夢", "戰鬥陀螺", "膽大黨", "中文學習", "日文學習", "英文學習", "韓文學習", "新聞"};
+        String[] names = getResources().getStringArray(R.array.searches);
         new AlertDialog.Builder(this).setItems(names, (dialog, i) ->
                 web.loadUrl(YOUTUBE + "/results?search_query=" + Uri.encode(names[i]))).show();
     }

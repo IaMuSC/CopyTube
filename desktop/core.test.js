@@ -14,3 +14,14 @@ assert.ok(c.downloadArgs({ id: 'x', height: 0, audioKbps: 128, channels: 2, fold
 assert.ok(require('./core').isNewer('v1.10.0', '1.9.2'));
 assert.ok(!require('./core').isNewer('v1.1.0', '1.1.0'));
 console.log('PASS');
+
+// Every piece of Chinese text on screen has all three translations.
+const fs = require('fs');
+const { table } = require('./i18n');
+const read = (name) => fs.readFileSync(require('path').join(__dirname, name), 'utf8');
+const used = [
+  ...['main.js', 'library.js', 'player.js'].flatMap((n) => [...read(n).matchAll(/\bt\('([^']+)'\)/g)].map((m) => m[1])),
+  ...['library.html', 'player.html', 'download.html'].flatMap((n) => [...read(n).replace(/<style[\s\S]*?<\/style>/g, '').matchAll(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g)].map((m) => m[1].trim())),
+];
+for (const text of used) assert.deepStrictEqual(Object.keys(table[text] ?? {}), ['en', 'ja', 'ko'], text);
+console.log('PASS translations', used.length);

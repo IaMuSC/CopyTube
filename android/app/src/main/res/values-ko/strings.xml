@@ -1,0 +1,22 @@
+<resources>
+    <string name="categories">분류</string>
+    <string name="back">뒤로</string>
+    <string name="support">후원</string>
+    <string name="premium">YouTube Premium으로 응원</string>
+    <string name="charity">기부: 창세기금회</string>
+    <string name="shared">학습용</string>
+    <string name="new_version">새 버전</string>
+    <string name="view">보기</string>
+    <string name="later">나중에</string>
+    <string-array name="searches">
+        <item>도라에몽</item>
+        <item>포켓몬</item>
+        <item>베이블레이드</item>
+        <item>단다단</item>
+        <item>중국어 배우기</item>
+        <item>일본어 배우기</item>
+        <item>영어 배우기</item>
+        <item>한국어 배우기</item>
+        <item>뉴스</item>
+    </string-array>
+</resources>

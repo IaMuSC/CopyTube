@@ -10,6 +10,13 @@ struct Media: Identifiable {
     var videoID: String? = nil
     var streaming: Streaming? = nil
     var id: URL { url }
+
+    /// YouTube's addresses stop working after some hours; the time is written in them.
+    var expired: Bool {
+        guard let match = url.absoluteString.firstMatch(of: #/[/?&]expire[/=](\d+)/#),
+              let until = Double(match.1) else { return false }
+        return Date().timeIntervalSince1970 > until - 300
+    }
 }
 
 /// The app's own full-screen player.
@@ -121,6 +128,19 @@ struct PlayerScreen: View {
                         }
                     }
                 }
+                if let audios = media.streaming?.audios, audios.count > 1 {
+                    Menu {
+                        ForEach(audios) { track in
+                            Button {
+                                model.audio = track.original ? nil : track.id
+                            } label: {
+                                let name = Locale.current.localizedString(forIdentifier: track.language) ?? track.language
+                                Text(track.original ? "\(name)（原音）" : "\(name)（配音）")
+                            }
+                        }
+                    } label: { Image(systemName: "waveform").frame(minWidth: 36, minHeight: 44) }
+                        .accessibilityLabel(Text("音軌"))
+                }
                 #if !targetEnvironment(macCatalyst)
                 Button { Orientation.set(Orientation.isLandscape ? .portrait : .landscape) } label: {
                     Image(systemName: "rotate.right")
@@ -149,12 +169,30 @@ struct PlayerScreen: View {
                         }
                     }
                     Button(model.loopLabel) { model.cycleLoop() }
-                    Button {
-                        if model.hasSubtitles { model.showSubtitle.toggle(); flash(model.showSubtitle ? String(localized: "字幕開") : String(localized: "字幕關")) }
-                        else { flash(model.loadingSubtitles ? String(localized: "字幕讀取中") : String(localized: "這部影片沒有字幕")) }
+                    Menu {
+                        Button(model.showSubtitle ? "隱藏字幕" : "顯示字幕", systemImage: "captions.bubble") {
+                            model.showSubtitle.toggle()
+                            if !model.hasSubtitles {
+                                flash(model.loadingSubtitles ? String(localized: "字幕讀取中") : String(localized: "這部影片沒有字幕"))
+                            }
+                        }
+                        if media.videoID != nil {
+                            Picker("翻譯成", selection: Binding(get: { Captions.language },
+                                                            set: { Captions.language = $0; model.reloadSubtitles() })) {
+                                ForEach(Captions.languages, id: \.code) { Text(verbatim: $0.name).tag($0.code) }
+                            }
+                            .pickerStyle(.menu)
+                            Toggle("朗讀配音", systemImage: "waveform.and.person.filled",
+                                   isOn: Binding(get: { model.dubbing }, set: { on in
+                                       model.dubbing = on
+                                       if on && !model.canDub { flash(String(localized: "沒有譯文可以朗讀")) }
+                                   }))
+                        }
                     } label: {
                         Image(systemName: model.showSubtitle ? "captions.bubble.fill" : "captions.bubble")
+                            .frame(minWidth: 36, minHeight: 44)
                     }
+                    .accessibilityLabel(Text("字幕"))
                     if media.url.isFileURL {
                         Button { model.pause(); Orientation.set(.portrait); studying = true } label: { Image(systemName: "character.book.closed") }
                     }
@@ -226,11 +264,42 @@ final class PlayerModel: ObservableObject {
     @Published var quality = UserDefaults.standard.integer(forKey: "quality") {
         didSet {
             UserDefaults.standard.set(quality, forKey: "quality")
-            let now = time
-            player.replaceCurrentItem(with: makeItem())
-            seek(now)
-            if playing { player.play() }
+            rebuild()
         }
+    }
+    /// A dubbed sound track, or nil for the original. Chosen per video.
+    @Published var audio: String? { didSet { rebuild() } }
+
+    private func rebuild() {
+        let now = time
+        player.replaceCurrentItem(with: makeItem())
+        seek(now)
+        if playing { player.play() }
+    }
+
+    /// Reads the translated subtitles aloud over a quietened video.
+    @Published var dubbing = false {
+        didSet {
+            player.volume = dubbing ? 0.12 : 1
+            spoken = nil
+            if !dubbing { voice.stopSpeaking(at: .immediate) }
+        }
+    }
+    private let voice = AVSpeechSynthesizer()
+    private var spoken: String?
+    var canDub: Bool { lines.contains { $0.translation != nil } }
+
+    private func speak() {
+        guard dubbing, playing, let line = currentLine, let text = line.translation, text != spoken else { return }
+        spoken = text
+        voice.stopSpeaking(at: .immediate)   // never fall behind the picture
+        let words = AVSpeechUtterance(string: text)
+        words.voice = AVSpeechSynthesisVoice(language: Captions.language)
+        // Hurry when there is a lot to say in little time, and when the video is sped up.
+        let crowded = Double(text.utf8.count) / max(line.end - line.start, 1) > 14
+        words.rate = min(AVSpeechUtteranceDefaultSpeechRate * (crowded ? 1.15 : 1) * max(1, speed.squareRoot()),
+                         AVSpeechUtteranceMaximumSpeechRate)
+        voice.speak(words)
     }
     private let streaming: Streaming?
     private var loader: AVAssetResourceLoaderDelegate?   // the asset only holds it weakly
@@ -238,7 +307,7 @@ final class PlayerModel: ObservableObject {
     private func makeItem() -> AVPlayerItem {
         let item: AVPlayerItem
         if let streaming {
-            (item, loader) = streaming.item(height: quality)
+            (item, loader) = streaming.item(height: quality, audio: audio)
         } else {
             item = AVPlayerItem(url: url)
         }
@@ -280,18 +349,31 @@ final class PlayerModel: ObservableObject {
     func reloadSubtitles() {
         guard let videoID else { return lines = Transcript.subtitles(for: url) }
         loadingSubtitles = true
+        lines = []
+        spoken = nil
+        voice.stopSpeaking(at: .immediate)
         Task {
-            lines = await Captions.load(videoID: videoID)
+            let wanted = Captions.language
+            let loaded = await Captions.load(videoID: videoID)
+            guard wanted == Captions.language else { return }   // another language was picked meanwhile
+            lines = loaded
             loadingSubtitles = false
         }
     }
 
-    var subtitle: String? {
+    private var currentLine: Line? {
         guard let line = lines.last(where: { $0.start <= time }), time <= line.end + 0.5 else { return nil }
+        return line
+    }
+
+    var subtitle: String? {
+        guard let line = currentLine else { return nil }
         return [line.text, line.translation].compactMap(\.self).joined(separator: "\n")
     }
 
     func play() {
+        // Paused for hours: fetch a new address first.
+        if NowPlaying.shared.model === self, NowPlaying.shared.media?.expired == true { return NowPlaying.shared.renew() }
         if observer == nil {
             observer = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 0.2, preferredTimescale: 600), queue: .main) { [weak self] now in
@@ -311,9 +393,15 @@ final class PlayerModel: ObservableObject {
         length = total.isFinite ? total : 0
         playing = player.timeControlStatus != .paused
         if let a = loopStart, let b = loopEnd, now >= b { seek(a) }
+        speak()
     }
 
-    func pause() { player.pause(); playing = false }
+    func pause() {
+        player.pause()
+        playing = false
+        voice.stopSpeaking(at: .immediate)
+        spoken = nil
+    }
     func togglePlay() { playing ? pause() : play() }
     /// This player is being thrown away.
     func stop() {
@@ -325,6 +413,8 @@ final class PlayerModel: ObservableObject {
 
     func seek(_ seconds: Double) {
         time = seconds
+        voice.stopSpeaking(at: .immediate)
+        spoken = nil
         player.seek(to: CMTime(seconds: seconds, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
     }
     func skip(_ seconds: Double) { seek(min(max(time + seconds, 0), max(length, 0))) }
