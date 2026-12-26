@@ -1,0 +1,22 @@
+# Builds an unsigned IPA on a GitHub Mac, for installing from a Windows PC.
+# Run by hand only: macOS minutes use the free quota ten times as fast.
+name: ios-ipa
+on: workflow_dispatch
+jobs:
+  ipa:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build without signing (the sideloading tool signs it)
+        run: >
+          xcodebuild -project MyTube.xcodeproj -scheme MyTube -configuration Release
+          -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/MyTube.app Payload/
+          zip -qry CopyTube.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: CopyTube-ipa, path: CopyTube.ipa }

@@ -1,0 +1,43 @@
+name: MyTube
+options:
+  bundleIdPrefix: local.mytube
+  developmentLanguage: zh-Hant
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  YouTubeKit:
+    url: https://github.com/alexeichhorn/YouTubeKit.git
+    exactVersion: 0.4.12
+targets:
+  MyTube:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+    dependencies:
+      - package: YouTubeKit
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: CopyTube
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleDevelopmentRegion: zh-Hant
+        CFBundleLocalizations: [zh-Hant, en, ja, ko]
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: music
+            UIApplicationShortcutItemTitle: YouTube Music
+            UIApplicationShortcutItemIconSymbolName: music.note
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: YES

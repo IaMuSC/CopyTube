@@ -1,0 +1,36 @@
+{
+  "name": "copytube",
+  "productName": "CopyTube",
+  "version": "1.1.0",
+  "description": "Personal YouTube wrapper",
+  "author": "CopyTube",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "ffmpeg-static": "5.2.0"
+  },
+  "build": {
+    "appId": "local.copytube.desktop",
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "icon.png",
+      "!*.test.js"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    },
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node core.test.js"
+  }
+}

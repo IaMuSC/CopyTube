@@ -1,0 +1,32 @@
+name: windows
+on:
+  push:
+    paths: ["desktop/**", "Resources/inject.js", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+jobs:
+  exe:
+    runs-on: windows-latest
+    defaults:
+      run: { working-directory: desktop }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cp ../Resources/inject.js .
+      - run: npm install
+      - run: npm test
+      - name: Get yt-dlp (checked against its published checksum) and ffmpeg
+        shell: bash
+        run: |
+          mkdir bin
+          base=https://github.com/yt-dlp/yt-dlp/releases/latest/download
+          curl -sSfL -o bin/yt-dlp.exe $base/yt-dlp.exe
+          curl -sSfL $base/SHA2-256SUMS | grep ' yt-dlp.exe$' | sed 's# yt-dlp.exe# bin/yt-dlp.exe#' | sha256sum -c -
+          cp "$(node -p "require('ffmpeg-static')")" bin/ffmpeg.exe
+      - name: Check the page script and the player
+        run: npx electron . --autoplay-policy=no-user-gesture-required 2>&1
+        env: { SMOKE: "1", ELECTRON_ENABLE_LOGGING: "1" }
+        shell: bash
+      - run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: CopyTube-windows, path: "desktop/dist/*.exe" }

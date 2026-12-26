@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>CopyTube 播放器</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src file:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  #stage { position: relative; flex: 1; min-height: 0; background: #000; user-select: none; }
+  video { width: 100%; height: 100%; }
+  #caption, #hint { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; white-space: pre-line; text-shadow: 0 0 6px #000; }
+  #caption { bottom: 4%; font-size: 24px; }
+  #hint { top: 8%; font-size: 26px; }
+  #lyrics { height: 34vh; overflow: auto; padding: 0 16px; }
+  #lyrics p { margin: 0; padding: 8px; cursor: pointer; }
+  #lyrics p.now { background: #1e3a8a; font-weight: bold; }
+  #lyrics small { display: block; color: #aaa; font-weight: normal; }
+  input[type=range] { flex: 1; }
+</style>
+<div id="stage"><video id="video"></video><div id="caption"></div><div id="hint"></div></div>
+<header>
+  <button id="back">返回</button><button id="play">暫停</button><span id="clock"></span><input type="range" id="seek" min="0" value="0" step="0.1">
+  <select id="speed"></select><button id="loop">A-B</button><button id="subtitle" class="on">字幕</button>
+  <button id="words">歌詞模式</button><button id="pip">子母畫面</button><button id="full">全螢幕</button>
+</header>
+<div id="lyrics" hidden></div>
+<script src="player.js"></script>

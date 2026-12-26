@@ -1,0 +1,13 @@
+build/
+dist/
+*.xcodeproj/
+Info.plist
+.DS_Store
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/
+desktop/node_modules/
+desktop/dist/
+desktop/inject.js
+desktop/bin/
+scripts/device.env
