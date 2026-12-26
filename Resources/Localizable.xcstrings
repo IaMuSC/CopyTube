@@ -4191,6 +4191,72 @@
      }
     }
    }
+  },
+  "測試連線" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Test connection"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "接続をテスト"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "연결 테스트"
+     }
+    }
+   }
+  },
+  "服務有回應，但沒有內容，請檢查型號名稱" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "The service answered with nothing. Check the model name"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "応答が空です。モデル名を確認してください"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "빈 응답입니다. 모델 이름을 확인하세요"
+     }
+    }
+   }
+  },
+  "設定正確，AI 已回覆" : {
+   "localizations" : {
+    "en" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "Settings work: the AI replied"
+     }
+    },
+    "ja" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "設定は正常です。AIから応答がありました"
+     }
+    },
+    "ko" : {
+     "stringUnit" : {
+      "state" : "translated",
+      "value" : "설정이 정상입니다. AI가 응답했습니다"
+     }
+    }
+   }
   }
  },
  "version" : "1.0"

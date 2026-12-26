@@ -49,8 +49,11 @@ enum AI {
         let (data, response) = try await URLSession.shared.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200 else {
-            throw NSError(domain: "AI", code: status, userInfo: [
-                NSLocalizedDescriptionKey: String(localized: "AI 回應 \(status)，請檢查金鑰、型號或額度")])
+            // Both kinds of service say what is wrong here; it beats guessing from the number.
+            struct Failure: Decodable { struct Detail: Decodable { let message: String }; let error: Detail }
+            var text = String(localized: "AI 回應 \(status)，請檢查金鑰、型號或額度")
+            if let said = try? JSONDecoder().decode(Failure.self, from: data).error.message { text += "\n" + said }
+            throw NSError(domain: "AI", code: status, userInfo: [NSLocalizedDescriptionKey: text])
         }
         struct Gemini: Decodable {
             struct Candidate: Decodable { let content: Content }
@@ -124,6 +127,8 @@ struct AISettingsView: View {
     @AppStorage("aiLive") private var live = false
     @State private var entered = ""
     @State private var saved = false
+    @State private var testing = false
+    @State private var result: (ok: Bool, text: String)?
 
     var body: some View {
         NavigationStack {
@@ -153,6 +158,16 @@ struct AISettingsView: View {
                     }
                 }
                 Section {
+                    Button("測試連線", systemImage: "bolt.horizontal") { test() }
+                        .disabled(testing || (entered.isEmpty && !AI.ready))
+                    if testing { ProgressView() }
+                    if let result {
+                        Label(result.text, systemImage: result.ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                            .foregroundStyle(result.ok ? .green : .red)
+                            .textSelection(.enabled)
+                    }
+                }
+                Section {
                     Toggle("播放時用 AI 即時翻譯", isOn: $live)
                 } footer: {
                     Text("金鑰只存在這台裝置。翻譯時會把字幕和片名傳給你選的服務，費用算在你的帳號。")
@@ -161,8 +176,24 @@ struct AISettingsView: View {
             .navigationTitle("AI 翻譯設定")
             .toolbar { Button("完成") { dismiss() } }
             .onAppear { saved = !AI.key.isEmpty }
-            .onChange(of: provider) { saved = !AI.key.isEmpty }
-            .onChange(of: baseURL) { saved = !AI.key.isEmpty }
+            .onChange(of: provider) { saved = !AI.key.isEmpty; result = nil }
+            .onChange(of: baseURL) { saved = !AI.key.isEmpty; result = nil }
+            .onChange(of: model) { result = nil }
+        }
+    }
+
+    /// Asks for one word, so a wrong key, address or model shows up here and not while watching.
+    private func test() {
+        if !entered.isEmpty { AI.key = entered; entered = ""; saved = !AI.key.isEmpty }
+        testing = true
+        result = nil
+        Task {
+            do {
+                let reply = try await AI.ask("Reply with the single word OK.")
+                result = reply.isEmpty ? (false, String(localized: "服務有回應，但沒有內容，請檢查型號名稱"))
+                    : (true, String(localized: "設定正確，AI 已回覆"))
+            } catch { result = (false, error.localizedDescription) }
+            testing = false
         }
     }
 }
